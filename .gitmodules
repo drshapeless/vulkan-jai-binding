@@ -1,3 +1,4 @@
 [submodule "XML"]
 	path = XML
 	url = https://github.com/drshapeless/xml-parser.git
+	branch = v3

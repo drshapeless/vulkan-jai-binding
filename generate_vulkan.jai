@@ -100,17 +100,27 @@ generate :: () {
     source_string, ok := read_entire_file(VK_XML_PATH);
     if !ok {
         log_error("vk.xml not found");
+        return;
     }
 
     begin := current_time_monotonic();
-    xml := parse_xml(source_string);
+    ok=, xml := parse_xml(source_string);
+    if !ok {
+        log_error("failed to parse xml");
+        return;
+    }
 
     xml_parse_time := current_time_monotonic();
     log("Finished parsing vk.xml in  % seconds", to_float64_seconds(xml_parse_time - begin));
 
-    walk_children(*xml, 1, #code {
-        if it.type == .ELEMENT {
-            if it.text == {
+    // Node 1 is the <?xml?> processing instruction; the
+    // <registry> element is its sibling.
+    registry_index, _ := find_element(*xml, 0, "registry");
+    assert(registry_index != 0);
+    xml.i = registry_index;
+    for xml {
+        if it.kind == .ELEMENT {
+            if it.name == {
             case "tags";
                 handle_tags(*xml, it_index);
             case "types";
@@ -125,7 +135,7 @@ generate :: () {
                 handle_feature(*xml, it_index);
             }
         }
-    });
+    }
 
     generation_time := current_time_monotonic();
     log("Finished generation in      % seconds", to_float64_seconds(generation_time - xml_parse_time));
@@ -154,21 +164,23 @@ generate :: () {
     log("Vulkan binding generated in % seconds", to_float64_seconds(end_time - begin));
 }
 
-handle_tags :: (xml: *XML, idx: XML.Node.IDX) {
-    walk_children(xml, idx, #code {
-        ok, name := find_attribute(xml, it_index, "name");
+handle_tags :: (xml: *XML, node_index: s64) {
+    xml.i = node_index;
+    for xml.* {
+        ok, name := find_attribute(xml.*, it_index, "name");
         assert(ok);
         array_add(*vk.vendors, name);
-    });
+    }
 }
 
-handle_types :: (xml: *XML, idx: XML.Node.IDX) {
-    walk_children(xml, idx, #code {
-        if is_vulkansc(xml, it_index) {
+handle_types :: (xml: *XML, node_index: s64) {
+    xml.i = node_index;
+    for xml.* {
+        if is_vulkansc(xml.*, it_index) {
             continue;
         }
 
-        ok, category := find_attribute(xml, it_index, "category");
+        ok, category := find_attribute(xml.*, it_index, "category");
         if !ok continue;
 
         if category == {
@@ -185,44 +197,45 @@ handle_types :: (xml: *XML, idx: XML.Node.IDX) {
         case "enum";
             handle_type_enum(xml, it_index);
         }
-    });
+    }
 }
 
-handle_bitmask :: (xml: *XML, idx: XML.Node.IDX) {
+handle_bitmask :: (xml: *XML, node_index: s64) {
     type: VK.Type;
 
-    node := get_node(xml, idx);
+    node := xml.nodes[node_index];
     ok: bool;
-    if node.first_child_idx == 0 {
-        ok, type.name = find_attribute(xml, idx, "name");
+    if node.first_child == 0 {
+        ok, type.name = find_attribute(xml.*, node_index, "name");
         assert(ok);
-        ok, type.alias = find_attribute(xml, idx, "alias");
+        ok, type.alias = find_attribute(xml.*, node_index, "alias");
         assert(ok);
     } else {
-        ok=, requires := find_attribute(xml, idx, "requires");
+        ok=, requires := find_attribute(xml.*, node_index, "requires");
         if ok && contains(requires, "FlagBits") {
             array_add(*vk.bitmask_depends, requires);
             return;
         }
 
-        ok=, bitvalues := find_attribute(xml, idx, "bitvalues");
+        ok=, bitvalues := find_attribute(xml.*, node_index, "bitvalues");
         if ok && contains(bitvalues, "FlagBits") {
             array_add(*vk.bitmask_depends, bitvalues);
             return;
         }
 
-        walk_children(xml, idx, #code {
-            if it.type != .ELEMENT continue;
+        xml.i = node_index;
+        for xml.* {
+            if it.kind != .ELEMENT continue;
 
-            if it.text == {
+            if it.name == {
             case "name";
-                type.name = get_node(xml, it.first_child_idx).text;
+                type.name = xml.nodes[it.first_child].content;
             case "type";
-                type.type = get_node(xml, it.first_child_idx).text;
+                type.type = xml.nodes[it.first_child].content;
             case;
-                log("unhandled child in bitmask: %", node.text);
+                log("unhandled child in bitmask: %", node.name);
             }
-        });
+        }
 
         assert(type.name != "");
         assert(type.type != "");
@@ -231,36 +244,37 @@ handle_bitmask :: (xml: *XML, idx: XML.Node.IDX) {
     array_add(*vk.types, type);
 }
 
-handle_handle :: (xml: *XML, idx: XML.Node.IDX) {
+handle_handle :: (xml: *XML, node_index: s64) {
     type: VK.Type;
 
-    node := get_node(xml, idx);
+    node := xml.nodes[node_index];
     ok: bool;
-    if node.first_child_idx == 0 {
-        ok, type.name = find_attribute(xml, idx, "name");
+    if node.first_child == 0 {
+        ok, type.name = find_attribute(xml.*, node_index, "name");
         assert(ok);
-        ok, type.alias = find_attribute(xml, idx, "alias");
+        ok, type.alias = find_attribute(xml.*, node_index, "alias");
         assert(ok);
     } else {
-        walk_children(xml, idx, #code {
-            if it.type != .ELEMENT continue;
-            if it.text == {
+        xml.i = node_index;
+        for xml.* {
+            if it.kind != .ELEMENT continue;
+            if it.name == {
             case "name";
-                type.name = get_node(xml, it.first_child_idx).text;
+                type.name = xml.nodes[it.first_child].content;
             case "type";
-                type_string := get_node(xml, it.first_child_idx).text;
+                type_string := xml.nodes[it.first_child].content;
                 if type_string == {
                 case "VK_DEFINE_HANDLE";
                     #through;
                 case "VK_DEFINE_NON_DISPATCHABLE_HANDLE";
                     type.type = "handle";
                 case;
-                    assert(false, "something wrong in handle: %", node.text);
+                    assert(false, "something wrong in handle: %", node.name);
                 }
             case;
-                log("unhandled child in bitmask: %", node.text);
+                log("unhandled child in bitmask: %", node.name);
             }
-        });
+        }
 
         assert(type.name != "");
         assert(type.type != "");
@@ -269,29 +283,29 @@ handle_handle :: (xml: *XML, idx: XML.Node.IDX) {
     array_add(*vk.types, type);
 }
 
-handle_funcpointer :: (xml: *XML, idx: XML.Node.IDX) {
+handle_funcpointer :: (xml: *XML, node_index: s64) {
     fp: VK.Function_Pointer;
 
-    base_node := get_node(xml, idx);
+    base_node := xml.nodes[node_index];
 
-    proto_node_idx, proto_node := find_element(xml, idx, "proto");
-    assert(proto_node_idx != 0);
+    proto_node_index, proto_node := find_element(xml, node_index, "proto");
+    assert(proto_node_index != 0);
 
-    name_node_idx, name_node := find_element(xml, proto_node_idx, "name");
-    assert(name_node_idx != 0);
-    fp.name = inner_text(xml, name_node_idx);
+    name_node_index, name_node := find_element(xml, proto_node_index, "name");
+    assert(name_node_index != 0);
+    fp.name = inner_text(xml, name_node_index);
 
     // The first child should be the type, but we still search here
-    proto_type_node_idx, proto_type_node := find_element(xml, proto_node_idx, "type");
-    assert(proto_type_node_idx != 0, "What? A proto without type? %, %", proto_type_node_idx, proto_type_node);
+    proto_type_node_index, proto_type_node := find_element(xml, proto_node_index, "type");
+    assert(proto_type_node_index != 0, "What? A proto without type? %, %", proto_type_node_index, proto_type_node);
 
-    fp.return_type = inner_text(xml, proto_type_node_idx);
+    fp.return_type = inner_text(xml, proto_type_node_index);
 
     // Check if the next sibling is a content, if it is, it should be pointer
     {
-        content_node := get_node(xml, proto_type_node.next_sibling_idx);
-        if content_node.type == .CONTENT {
-            fp.number_of_pointer = count_pointer(content_node.text, false);
+        content_node := xml.nodes[proto_type_node.next_sibling];
+        if content_node.kind == .TEXT {
+            fp.number_of_pointer = count_pointer(content_node.content, false);
         }
     }
 
@@ -299,77 +313,80 @@ handle_funcpointer :: (xml: *XML, idx: XML.Node.IDX) {
         fp.return_type = trim_right(fp.return_type, "*");
     }
 
-    walk_children(xml, idx, #code {
-        if it.type != .ELEMENT || it.text != "param" continue;
+    xml.i = node_index;
+    for xml.* {
+        if it.kind != .ELEMENT || it.name != "param" continue;
 
         param: VK.Function_Param;
 
-        param_type_node_idx, param_type_node := find_element(xml, it_index, "type");
-        assert(param_type_node_idx != 0);
+        param_type_node_index, param_type_node := find_element(xml, it_index, "type");
+        assert(param_type_node_index != 0);
 
-        param.type = convert_type(inner_text(xml, param_type_node_idx));
+        param.type = convert_type(inner_text(xml, param_type_node_index));
 
         {
             // Check if the next sibling is a pointer
-            content_node := get_node(xml, param_type_node.next_sibling_idx);
-            if content_node.type == .CONTENT {
-                param.number_of_pointer = count_pointer(content_node.text, false);
+            content_node := xml.nodes[param_type_node.next_sibling];
+            if content_node.kind == .TEXT {
+                param.number_of_pointer = count_pointer(content_node.content, false);
             }
         }
 
-        param_name_node_idx, param_name_node := find_element(xml, it_index, "name");
-        assert(param_name_node_idx != 0);
-        param.name = inner_text(xml, param_name_node_idx);
+        param_name_node_index, param_name_node := find_element(xml, it_index, "name");
+        assert(param_name_node_index != 0);
+        param.name = inner_text(xml, param_name_node_index);
 
         // param.name = clean_parameter_name(param.name);
 
         array_add(*fp.params, param);
-    });
+    }
 
     array_add(*vk.function_pointers, fp);
 }
 
-handle_struct :: (xml: *XML, idx: XML.Node.IDX) {
+handle_struct :: (xml: *XML, node_index: s64) {
     structure: VK.Structure;
 
-    node := get_node(xml, idx);
+    node := xml.nodes[node_index];
 
     ok: bool;
-    ok, structure.name = find_attribute(xml, idx, "name");
+    ok, structure.name = find_attribute(xml.*, node_index, "name");
     assert(ok);
 
-    if node.first_child_idx == 0 {
-        ok, structure.alias = find_attribute(xml, idx, "alias");
+    if node.first_child == 0 {
+        ok, structure.alias = find_attribute(xml.*, node_index, "alias");
         assert(ok);
     } else {
-        walk_children(xml, idx, #code {
-            if it.type != .ELEMENT || it.text != "member" continue;
+        xml.i = node_index;
+        for xml.* {
+            if it.kind != .ELEMENT || it.name != "member" continue;
 
-            if is_vulkansc(xml, it_index) continue;
+            if is_vulkansc(xml.*, it_index) continue;
 
             structure_member: VK.Structure_Member;
 
             member_node := it;
-            member_idx := it_index;
+            member_index := it_index;
 
-            walk_children(xml, member_idx, #code {
-                if it.type == .ELEMENT {
-                    if it.text == {
+            xml.i = member_index;
+            for xml.* {
+                if it.kind == .ELEMENT {
+                    if it.name == {
                     case "type";
-                        structure_member.type = convert_type(get_node(xml, it.first_child_idx).text);
+                        structure_member.type = convert_type(xml.nodes[it.first_child].content);
                     case "comment";
-                        structure_member.comment = get_node(xml, it.first_child_idx).text;
+                        structure_member.comment = xml.nodes[it.first_child].content;
                     case "enum";
-                        structure_member.array_prefix = sprint("[%]", get_node(xml, it.first_child_idx).text);
+                        structure_member.array_prefix = sprint("[%]", xml.nodes[it.first_child].content);
                     case "name";
-                        structure_member.name = get_node(xml, it.first_child_idx).text;
+                        structure_member.name = xml.nodes[it.first_child].content;
                         if structure_member.name == "sType" && structure.name != "VkBaseOutStructure" && structure.name != "VkBaseInStructure" {
-                            ok, structure_member.default_value = find_attribute(xml, member_idx, "values");
+                            ok, structure_member.default_value = find_attribute(xml.*, member_index, "values");
                             assert(ok);
                         }
                     }
                 } else {
-                    s := trim(it.text);
+                    s := trim(it.content);
 
                     if begins_with(s, "[") && ends_with(s, "]") {
                         structure_member.array_prefix = s;
@@ -380,38 +397,40 @@ handle_struct :: (xml: *XML, idx: XML.Node.IDX) {
                         structure_member.bitmask = string_to_int(trim_left(s, ":"));
                     }
                 }
-            });
+            }
 
             array_add(*structure.members, structure_member);
-        });
+        }
     }
 
     array_add(*vk.structures, structure);
 }
 
-handle_union :: (xml: *XML, idx: XML.Node.IDX) {
+handle_union :: (xml: *XML, node_index: s64) {
     u: VK.Union;
     ok: bool;
-    ok, u.name = find_attribute(xml, idx, "name");
+    ok, u.name = find_attribute(xml.*, node_index, "name");
     assert(ok);
 
-    walk_children(xml, idx, #code {
-        if it.type != .ELEMENT || it.text != "member" continue;
+    xml.i = node_index;
+    for xml.* {
+        if it.kind != .ELEMENT || it.name != "member" continue;
 
         union_member_node := it;
-        union_member_idx  := it_index;
+        union_member_index  := it_index;
         union_member: VK.Union_Member;
 
-        walk_children(xml, union_member_idx, #code {
-            if it.type == .ELEMENT {
-                if it.text == {
+        xml.i = union_member_index;
+        for xml.* {
+            if it.kind == .ELEMENT {
+                if it.name == {
                 case "type";
-                    union_member.type = convert_type(get_node(xml, it.first_child_idx).text);
+                    union_member.type = convert_type(xml.nodes[it.first_child].content);
                 case "name";
                     // The name of a union member is often collide
                     // with built-in Jai type, add a underline after
                     // it
-                    s := get_node(xml, it.first_child_idx).text;
+                    s := xml.nodes[it.first_child].content;
                     if is_digit(s[s.count - 1]) {
                         union_member.name = sprint("%_", s);
                     } else {
@@ -419,24 +438,24 @@ handle_union :: (xml: *XML, idx: XML.Node.IDX) {
                     }
                 }
             } else {
-                if begins_with(it.text, "*") {
-                    union_member.number_of_pointer = count_pointer(it.text);
-                } else if begins_with(it.text, "[") && ends_with(it.text, "]") {
-                    union_member.array_prefix = it.text;
+                if begins_with(it.content, "*") {
+                    union_member.number_of_pointer = count_pointer(it.content);
+                } else if begins_with(it.content, "[") && ends_with(it.content, "]") {
+                    union_member.array_prefix = it.content;
                 }
             }
-        });
+        }
         array_add(*u.members, union_member);
-    });
+    }
 
     array_add(*vk.unions, u);
 }
 
-handle_type_enum :: (xml: *XML, idx: XML.Node.IDX) {
-    ok, alias := find_attribute(xml, idx, "alias");
+handle_type_enum :: (xml: *XML, node_index: s64) {
+    ok, alias := find_attribute(xml.*, node_index, "alias");
     if ok {
         type: VK.Type;
-        ok, type.name = find_attribute(xml, idx, "name");
+        ok, type.name = find_attribute(xml.*, node_index, "name");
         assert(ok);
         type.alias = alias;
 
@@ -444,34 +463,35 @@ handle_type_enum :: (xml: *XML, idx: XML.Node.IDX) {
     }
 }
 
-handle_enums :: (xml: *XML, idx: XML.Node.IDX) {
-    ok, type := find_attribute(xml, idx, "type");
+handle_enums :: (xml: *XML, node_index: s64) {
+    ok, type := find_attribute(xml.*, node_index, "type");
     if !ok return;
 
     if type == {
     case "constants";
-        handle_enum_constants(xml, idx);
+        handle_enum_constants(xml, node_index);
     case "enum";
-        handle_enum_enum(xml, idx);
+        handle_enum_enum(xml, node_index);
     case "bitmask";
-        handle_enum_bitmask(xml, idx);
+        handle_enum_bitmask(xml, node_index);
     case;
         assert(false, "unhandled enum");
     }
 }
 
-handle_enum_constants :: (xml: *XML, idx: XML.Node.IDX) {
-    walk_children(xml, idx, #code {
+handle_enum_constants :: (xml: *XML, node_index: s64) {
+    xml.i = node_index;
+    for xml.* {
         constant: VK.Constant;
         ok: bool;
-        ok, constant.name = find_attribute(xml, it_index, "name");
+        ok, constant.name = find_attribute(xml.*, it_index, "name");
         assert(ok);
-        ok=, type_string := find_attribute(xml, it_index, "type");
+        ok=, type_string := find_attribute(xml.*, it_index, "type");
         assert(ok);
 
         constant.type = convert_type(type_string);
 
-        ok=, value_string := find_attribute(xml, it_index, "value");
+        ok=, value_string := find_attribute(xml.*, it_index, "value");
         value_string = trim(value_string, "()ULFf");
 
         constant.flip = begins_with(value_string, "~");
@@ -482,46 +502,47 @@ handle_enum_constants :: (xml: *XML, idx: XML.Node.IDX) {
         }
 
         array_add(*vk.constants, constant);
-    });
+    }
 }
 
 // Another cursed name
-handle_enum_enum :: (xml: *XML, idx: XML.Node.IDX) {
+handle_enum_enum :: (xml: *XML, node_index: s64) {
     e: VK.Enum;
     ok: bool;
 
-    ok, e.name = find_attribute(xml, idx, "name");
+    ok, e.name = find_attribute(xml.*, node_index, "name");
     assert(ok);
 
-    walk_children(xml, idx, #code {
+    xml.i = node_index;
+    for xml.* {
         enum_member: VK.Enum_Member;
-        if it.text == "enum" {
-            ok, enum_member.name = find_attribute(xml, it_index, "name");
+        if it.name == "enum" {
+            ok, enum_member.name = find_attribute(xml.*, it_index, "name");
             assert(ok);
 
             // The following I don't care if it exists
-            _, enum_member.value = find_attribute(xml, it_index, "value");
-            _, enum_member.bitpos = find_attribute(xml, it_index, "bitpos");
-            _, enum_member.alias = find_attribute(xml, it_index, "alias");
-            _, enum_member.comment = find_attribute(xml, it_index, "comment");
-        } else if it.text == "comment" {
+            _, enum_member.value = find_attribute(xml.*, it_index, "value");
+            _, enum_member.bitpos = find_attribute(xml.*, it_index, "bitpos");
+            _, enum_member.alias = find_attribute(xml.*, it_index, "alias");
+            _, enum_member.comment = find_attribute(xml.*, it_index, "comment");
+        } else if it.name == "comment" {
             enum_member.comment = inner_text(xml, it_index);
         }
 
         array_add(*e.members, enum_member);
-    });
+    }
 
     array_add(*vk.enums, e);
 }
 
-handle_enum_bitmask :: (xml: *XML, idx: XML.Node.IDX) {
+handle_enum_bitmask :: (xml: *XML, node_index: s64) {
     e: VK.Enum;
     ok: bool;
 
-    ok, e.name = find_attribute(xml, idx, "name");
+    ok, e.name = find_attribute(xml.*, node_index, "name");
     assert(ok);
 
-    ok=, bitwidth := find_attribute(xml, idx, "bitwidth");
+    ok=, bitwidth := find_attribute(xml.*, node_index, "bitwidth");
     if ok && bitwidth == "64" {
         e.type = "u64";
     } else {
@@ -530,87 +551,92 @@ handle_enum_bitmask :: (xml: *XML, idx: XML.Node.IDX) {
 
     e.is_enum_flags = true;
 
-    walk_children(xml, idx, #code {
+    xml.i = node_index;
+    for xml.* {
         enum_member: VK.Enum_Member;
-        if it.text == "enum" {
-            ok, enum_member.name = find_attribute(xml, it_index, "name");
+        if it.name == "enum" {
+            ok, enum_member.name = find_attribute(xml.*, it_index, "name");
             assert(ok);
 
             // The following I don't care if it exists
-            _, enum_member.value = find_attribute(xml, it_index, "value");
-            _, enum_member.bitpos = find_attribute(xml, it_index, "bitpos");
-            _, enum_member.alias = find_attribute(xml, it_index, "alias");
-            _, enum_member.comment = find_attribute(xml, it_index, "comment");
-        } else if it.text == "comment" {
-            enum_member.comment = it.text;
+            _, enum_member.value = find_attribute(xml.*, it_index, "value");
+            _, enum_member.bitpos = find_attribute(xml.*, it_index, "bitpos");
+            _, enum_member.alias = find_attribute(xml.*, it_index, "alias");
+            _, enum_member.comment = find_attribute(xml.*, it_index, "comment");
+        } else if it.name == "comment" {
+            enum_member.comment = inner_text(xml, it_index);
         }
 
         array_add(*e.members, enum_member);
-    });
+    }
 
     array_add(*vk.enums, e);
 }
 
-handle_commands :: (xml: *XML, idx: XML.Node.IDX) {
-    walk_children(xml, idx, #code {
-        if is_vulkansc(xml, it_index) continue;
+handle_commands :: (xml: *XML, node_index: s64) {
+    xml.i = node_index;
+    for xml.* {
+        if is_vulkansc(xml.*, it_index) continue;
 
         function: VK.Function;
         ok: bool;
-        if it.first_child_idx == 0 {
-            ok, function.name = find_attribute(xml, it_index, "name");
+        if it.first_child == 0 {
+            ok, function.name = find_attribute(xml.*, it_index, "name");
             assert(ok);
-            ok, function.alias = find_attribute(xml, it_index, "alias");
+            ok, function.alias = find_attribute(xml.*, it_index, "alias");
             assert(ok);
         } else {
             command_node := it;
-            command_idx  := it_index;
+            command_index  := it_index;
 
-            walk_children(xml, command_idx, #code {
+            xml.i = command_index;
+            for xml.* {
                 member_node := it;
-                member_idx := it_index;
+                member_index := it_index;
 
-                if is_vulkansc(xml, member_idx) continue;
+                if is_vulkansc(xml.*, member_index) continue;
 
-                if member_node.text == {
+                if member_node.name == {
                 case "proto";
-                    walk_children(xml, member_idx, #code {
-                        if it.type == .ELEMENT {
-                            if it.text == {
+                    xml.i = member_index;
+                    for xml.* {
+                        if it.kind == .ELEMENT {
+                            if it.name == {
                             case "type";
-                                function.return_type = convert_type(get_node(xml, it.first_child_idx).text);
+                                function.return_type = convert_type(xml.nodes[it.first_child].content);
                             case "name";
-                                function.name = get_node(xml, it.first_child_idx).text;
+                                function.name = xml.nodes[it.first_child].content;
                             }
                         } else {
-                            if begins_with(it.text, "*") {
-                                function.number_of_pointer = count_pointer(it.text);
+                            if begins_with(it.content, "*") {
+                                function.number_of_pointer = count_pointer(it.content);
                             }
                         }
-                    });
+                    }
                 case "param";
                     function_param: VK.Function_Param;
-                    walk_children(xml, member_idx, #code {
-                        if it.type == .ELEMENT {
-                            if it.text == {
+                    xml.i = member_index;
+                    for xml.* {
+                        if it.kind == .ELEMENT {
+                            if it.name == {
                             case "type";
-                                function_param.type = convert_type(get_node(xml, it.first_child_idx).text);
+                                function_param.type = convert_type(xml.nodes[it.first_child].content);
                             case "name";
-                                function_param.name = get_node(xml, it.first_child_idx).text;
+                                function_param.name = xml.nodes[it.first_child].content;
                             }
-                        } else if begins_with(it.text, "*") {
-                            function_param.number_of_pointer = count_pointer(it.text);
-                        } else if begins_with(it.text, "[") && ends_with(it.text, "]") {
-                            function_param.array_prefix = it.text;
+                        } else if begins_with(it.content, "*") {
+                            function_param.number_of_pointer = count_pointer(it.content);
+                        } else if begins_with(it.content, "[") && ends_with(it.content, "]") {
+                            function_param.array_prefix = it.content;
                         }
 
-                    });
+                    }
                     array_add(*function.params, function_param);
                 }
-            });
+            }
         }
         array_add(*vk.functions, function);
-    });
+    }
 }
 
 extended_enum_value :: (extnumber: int, offset: int, positive := true) -> int {
@@ -654,7 +680,7 @@ add_enum_member_if_unique :: (enum_members: *[..]VK.Enum_Member, member: VK.Enum
     return true;
 }
 
-handle_extensions :: (xml: *XML, idx: XML.Node.IDX) {
+handle_extensions :: (xml: *XML, node_index: s64) {
     // Handling extensions is a nightmare because it extends the
     // original enum, meaning that we have to look through the whole
     // enum array and find the one we want. At this point I am
@@ -663,35 +689,38 @@ handle_extensions :: (xml: *XML, idx: XML.Node.IDX) {
     // This function is almost guarantee to be slow as hell.
 
     ok: bool;
-    walk_children(xml, idx, #code {
+    xml.i = node_index;
+    for xml.* {
         extension_node := it;
-        extension_idx  := it_index;
+        extension_index  := it_index;
 
-        ok=, extension_number_string := find_attribute(xml, extension_idx, "number");
+        ok=, extension_number_string := find_attribute(xml.*, extension_index, "number");
         assert(ok);
 
-        walk_children(xml, extension_idx, #code {
+        xml.i = extension_index;
+        for xml.* {
             require_node := it;
-            require_idx  := it_index;
+            require_index  := it_index;
 
-            if require_node.text != "require" continue;
+            if require_node.name != "require" continue;
 
-            walk_children(xml, require_idx, #code {
+            xml.i = require_index;
+            for xml.* {
                 member_node := it;
-                member_idx  := it_index;
+                member_index  := it_index;
 
-                if member_node.text != "enum" continue;
+                if member_node.name != "enum" continue;
 
-                has_name, name    := find_attribute(xml, member_idx, "name");
+                has_name, name    := find_attribute(xml.*, member_index, "name");
                 assert(has_name);
-                has_value, value         := find_attribute(xml, member_idx, "value");
-                has_dir, dir             := find_attribute(xml, member_idx, "dir");
-                has_comment, comment     := find_attribute(xml, member_idx, "comment");
-                has_alias, alias         := find_attribute(xml, member_idx, "alias");
-                has_bitpos, bitpos       := find_attribute(xml, member_idx, "bitpos");
-                has_offset, offset       := find_attribute(xml, member_idx, "offset");
-                has_extnumber, extnumber := find_attribute(xml, member_idx, "extnumber");
-                has_extends, extends := find_attribute(xml, member_idx, "extends");
+                has_value, value         := find_attribute(xml.*, member_index, "value");
+                has_dir, dir             := find_attribute(xml.*, member_index, "dir");
+                has_comment, comment     := find_attribute(xml.*, member_index, "comment");
+                has_alias, alias         := find_attribute(xml.*, member_index, "alias");
+                has_bitpos, bitpos       := find_attribute(xml.*, member_index, "bitpos");
+                has_offset, offset       := find_attribute(xml.*, member_index, "offset");
+                has_extnumber, extnumber := find_attribute(xml.*, member_index, "extnumber");
+                has_extends, extends := find_attribute(xml.*, member_index, "extends");
                 is_positive := true;
                 if dir == "-" {
                     is_positive = false;
@@ -746,9 +775,9 @@ handle_extensions :: (xml: *XML, idx: XML.Node.IDX) {
                     }
                     array_add(*vk.constants, constant);
                 }
-            });
-        });
-    });
+            }
+        }
+    }
 }
 
 find_vk_enum :: (name: string) -> index:int {
@@ -764,31 +793,33 @@ find_vk_enum :: (name: string) -> index:int {
     return -1;
 }
 
-handle_feature :: (xml: *XML, idx: XML.Node.IDX) {
+handle_feature :: (xml: *XML, node_index: s64) {
     ok: bool;
 
-    walk_children(xml, idx, #code {
+    xml.i = node_index;
+    for xml.* {
         require_node := it;
-        require_idx  := it_index;
+        require_index  := it_index;
 
-        if require_node.text != "require" continue;
-        walk_children(xml, require_idx, #code {
-            if it.text == {
+        if require_node.name != "require" continue;
+        xml.i = require_index;
+        for xml.* {
+            if it.name == {
             case "type";
                 continue;
             case "command";
                 continue;
             case "enum";
-                has_extends, extends     := find_attribute(xml, it_index, "extends");
+                has_extends, extends     := find_attribute(xml.*, it_index, "extends");
                 if !has_extends continue;
-                has_extnumber, extnumber := find_attribute(xml, it_index, "extnumber");
-                has_offset, offset       := find_attribute(xml, it_index, "offset");
-                has_name, name           := find_attribute(xml, it_index, "name");
-                has_bitpos, bitpos       := find_attribute(xml, it_index, "bitpos");
-                has_dir, dir             := find_attribute(xml, it_index, "dir");
-                has_alias, alias         := find_attribute(xml, it_index, "alias");
-                has_comment, comment     := find_attribute(xml, it_index, "comment");
-                has_value, value         := find_attribute(xml, it_index, "value");
+                has_extnumber, extnumber := find_attribute(xml.*, it_index, "extnumber");
+                has_offset, offset       := find_attribute(xml.*, it_index, "offset");
+                has_name, name           := find_attribute(xml.*, it_index, "name");
+                has_bitpos, bitpos       := find_attribute(xml.*, it_index, "bitpos");
+                has_dir, dir             := find_attribute(xml.*, it_index, "dir");
+                has_alias, alias         := find_attribute(xml.*, it_index, "alias");
+                has_comment, comment     := find_attribute(xml.*, it_index, "comment");
+                has_value, value         := find_attribute(xml.*, it_index, "value");
                 is_positive := true;
                 if dir == "-" {
                     is_positive = false;
@@ -814,13 +845,13 @@ handle_feature :: (xml: *XML, idx: XML.Node.IDX) {
 
                 array_add(*vk.enums[eindex].members, enum_member);
             }
-        });
-    });
+        }
+    }
 }
 
 
-is_vulkansc :: (xml: *XML, idx: XML.Node.IDX) -> bool {
-    ok, api := find_attribute(xml, idx, "api");
+is_vulkansc :: (xml: XML, node_index: s64) -> bool {
+    ok, api := find_attribute(xml, node_index, "api");
     if ok && api == "vulkansc" {
         return true;
     }

@@ -4498,7 +4498,7 @@ VkAccessFlags2 :: enum_flags u64 {
     MEMORY_READ                               :: 1 << 15;
     MEMORY_WRITE                              :: 1 << 16;
 /*
-comment
+bitpos 17-31 are specified by extensions to the original VkAccessFlagBits enum
 */
     SHADER_SAMPLED_READ                       :: 1 << 32;
     SHADER_STORAGE_READ                       :: 1 << 33;
@@ -4594,7 +4594,7 @@ VkPipelineStageFlags2 :: enum_flags u64 {
     ALL_GRAPHICS                         :: 1 << 15;
     ALL_COMMANDS                         :: 1 << 16;
 /*
-comment
+bitpos 17-31 are specified by extensions to the original VkPipelineStageFlagBits enum
 */
     COPY                                 :: 1 << 32;
     RESOLVE                              :: 1 << 33;
@@ -5067,7 +5067,7 @@ VkFormatFeatureFlags2 :: enum_flags u64 {
     BLIT_DST                                                                    :: 1 << 11;
     SAMPLED_IMAGE_FILTER_LINEAR                                                 :: 1 << 12;
 /*
-comment
+bitpos 13 is an extension interaction with VK_EXT_filter_cubic
 */
     TRANSFER_SRC                                                                :: 1 << 14;
     TRANSFER_DST                                                                :: 1 << 15;

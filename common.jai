@@ -120,12 +120,22 @@ remove_right :: (s: string, target: string) -> string, found:bool {
     return s, false;
 }
 
+// First child element with the given name, or 0 if there is none.
+find_element :: (xml: *XML, node_index: s64, name: string) -> s64, XML_Node {
+    xml.i = node_index;
+    for xml.* {
+        if it.kind == .ELEMENT && it.name == name {
+            return it_index, it;
+        }
+    }
+
+    return 0, .{};
+}
 
 // This is a helper function to get the inner text of an element, I
 // wonder if I should put this into the XML library instead.
-inner_text :: (xml: *XML, idx: XML.Node.IDX) -> string {
-    root_node := get_node(xml, idx);
-    return get_node(xml, root_node.first_child_idx).text;
+inner_text :: (xml: *XML, node_index: s64) -> string {
+    return xml.nodes[xml.nodes[node_index].first_child].content;
 }
 
 #scope_file

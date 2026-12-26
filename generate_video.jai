@@ -46,15 +46,25 @@ generate :: () {
     source_string, ok := read_entire_file(VIDEO_XML_PATH);
     if !ok {
         log_error("video.xml not found");
+        return;
     }
 
-    xml := parse_xml(source_string);
+    ok=, xml := parse_xml(source_string);
+    if !ok {
+        log_error("failed to parse xml");
+        return;
+    }
 
     xml_parse_time := current_time_monotonic();
     log("Finished parsing video.xml in % seconds", to_float64_seconds(xml_parse_time - start_time));
 
-    walk_children(*xml, 1, #code {
-        if it.text == {
+    // Node 1 is the <?xml?> processing instruction; the
+    // <registry> element is its sibling.
+    registry_index, _ := find_element(*xml, 0, "registry");
+    assert(registry_index != 0);
+    xml.i = registry_index;
+    for xml {
+        if it.name == {
         case "types";
             handle_types(*xml, it_index);
         case "enums";
@@ -62,7 +72,7 @@ generate :: () {
         case "extensions";
             handle_extensions(*xml, it_index);
         }
-    });
+    }
 
     generation_time := current_time_monotonic();
     log("Finished generation in        % seconds", to_float64_seconds(generation_time - xml_parse_time));
@@ -73,9 +83,10 @@ generate :: () {
     log("Video binding generated in    % seconds", to_float64_seconds(end_time - start_time));
 }
 
-handle_types :: (xml: *XML, idx: XML.Node.IDX) {
-    walk_children(xml, idx, #code {
-        ok, category := find_attribute(xml, it_index, "category");
+handle_types :: (xml: *XML, node_index: s64) {
+    xml.i = node_index;
+    for xml.* {
+        ok, category := find_attribute(xml.*, it_index, "category");
         if !ok continue;
 
         if category == {
@@ -84,46 +95,53 @@ handle_types :: (xml: *XML, idx: XML.Node.IDX) {
         case "struct";
             handle_type_structure(xml, it_index);
         }
-    });
+    }
 }
 
-handle_type_define :: (xml: *XML, idx: XML.Node.IDX) {
-    ok, requires := find_attribute(xml, idx, "requires");
+handle_type_define :: (xml: *XML, node_index: s64) {
+    ok, requires := find_attribute(xml.*, node_index, "requires");
     if !ok return;
 
     constant: Video.Constant;
 
-    walk_children(xml, idx, #code {
-        if it.type == .ELEMENT {
-            if it.text == "name" {
+    xml.i = node_index;
+    for xml.* {
+        if it.kind == .ELEMENT {
+            if it.name == "name" {
                 constant.name = inner_text(xml, it_index);
             }
         } else {
-            if begins_with(it.text, "(") && ends_with(it.text, ")") {
-                constant.value = sprint("#run VK_MAKE_VIDEO_STD_VERSION%", it.text);
+            if begins_with(it.content, "(") && ends_with(it.content, ")") {
+                constant.value = sprint("#run VK_MAKE_VIDEO_STD_VERSION%", it.content);
             }
         }
-    });
+    }
 
     array_add(*video.constants, constant);
 }
 
-handle_type_structure :: (xml: *XML, idx: XML.Node.IDX) {
+handle_type_structure :: (xml: *XML, node_index: s64) {
     structure: Video.Structure;
     ok: bool;
-    ok, structure.name = find_attribute(xml, idx, "name");
+    ok, structure.name = find_attribute(xml.*, node_index, "name");
     assert(ok);
 
-    walk_children(xml, idx, #code {
+    xml.i = node_index;
+    for xml.* {
+        // The new parser also produces COMMENT/TEXT nodes;
+        // only elements are members.
+        if it.kind != .ELEMENT continue;
+
         struct_member_node := it;
-        struct_member_idx  := it_index;
+        struct_member_index  := it_index;
         struct_member: Video.Structure_Member;
 
-        if struct_member_node.text == {
+        if struct_member_node.name == {
         case "member";
-            walk_children(xml, it_index, #code {
-                if it.type == .ELEMENT {
-                    if it.text == {
+            xml.i = it_index;
+            for xml.* {
+                if it.kind == .ELEMENT {
+                    if it.name == {
                     case "type";
                         struct_member.type = convert_type(inner_text(xml, it_index));
                     case "name";
@@ -133,12 +151,12 @@ handle_type_structure :: (xml: *XML, idx: XML.Node.IDX) {
                     case "comment";
                         // I am not sure if this work, because comment
                         // may not be there, the inner_text is then
-                        // points to 0 idx, and returns an empty
+                        // points to 0 index, and returns an empty
                         // string.
                         struct_member.comment = inner_text(xml, it_index);
                     }
                 } else {
-                    s := trim(it.text);
+                    s := trim(it.content);
 
                     if begins_with(s, ":") {
                         s = remove_left(s, ":");
@@ -152,60 +170,63 @@ handle_type_structure :: (xml: *XML, idx: XML.Node.IDX) {
                         struct_member.number_of_pointer = count_pointer(s);
                     }
                 }
-            });
+            }
         case "comment";
             struct_member.comment = inner_text(xml, it_index);
         }
         array_add(*structure.members, struct_member);
-    });
+    }
 
     array_add(*video.structures, structure);
 }
 
-handle_enums :: (xml: *XML, idx: XML.Node.IDX) {
+handle_enums :: (xml: *XML, node_index: s64) {
     e: Video.Enum;
     ok: bool;
-    ok, e.name = find_attribute(xml, idx, "name");
+    ok, e.name = find_attribute(xml.*, node_index, "name");
     assert(ok);
 
-    walk_children(xml, idx, #code {
+    xml.i = node_index;
+    for xml.* {
         enum_member: Video.Enum_Member;
-        if it.text == {
+        if it.name == {
         case "enum";
-            _, enum_member.name = find_attribute(xml, it_index, "name");
-            _, enum_member.value = find_attribute(xml, it_index, "value");
-            _, enum_member.comment = find_attribute(xml, it_index, "comment");
-            _, enum_member.alias = find_attribute(xml, it_index, "alias");
+            _, enum_member.name = find_attribute(xml.*, it_index, "name");
+            _, enum_member.value = find_attribute(xml.*, it_index, "value");
+            _, enum_member.comment = find_attribute(xml.*, it_index, "comment");
+            _, enum_member.alias = find_attribute(xml.*, it_index, "alias");
         case "comment";
             enum_member.comment = inner_text(xml, it_index);
         }
         array_add(*e.members, enum_member);
-    });
+    }
     array_add(*video.enums, e);
 }
 
-handle_extensions :: (xml: *XML, idx: XML.Node.IDX) {
-    walk_children(xml, idx, #code {
-        if it.text != "extension" continue;
+handle_extensions :: (xml: *XML, node_index: s64) {
+    xml.i = node_index;
+    for xml.* {
+        if it.name != "extension" continue;
 
         extension_node := it;
-        extension_node_idx := it_index;
+        extension_node_index := it_index;
 
-        require_node_idx, require_node := find_element(xml, extension_node_idx, "require");
-        if require_node_idx == 0 continue;
-        walk_children(xml, require_node_idx, #code {
-            if it.text != "enum" continue;
+        require_node_index, require_node := find_element(xml, extension_node_index, "require");
+        if require_node_index == 0 continue;
+        xml.i = require_node_index;
+        for xml.* {
+            if it.name != "enum" continue;
 
             constant: Video.Constant;
             ok: bool;
-            ok, constant.name = find_attribute(xml, it_index, "name");
+            ok, constant.name = find_attribute(xml.*, it_index, "name");
             assert(ok);
-            ok, constant.value = find_attribute(xml, it_index, "value");
+            ok, constant.value = find_attribute(xml.*, it_index, "value");
             assert(ok);
 
             array_add(*video.constants, constant);
-        });
-    });
+        }
+    }
 }
 
 output :: () {
