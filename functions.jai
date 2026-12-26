@@ -782,9 +782,12 @@ PFN_vkCmdSetDepthClampRangeEXT :: #type (commandBuffer: VkCommandBuffer, depthCl
 PFN_vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV :: #type (physicalDevice: VkPhysicalDevice, pPropertyCount: *u32, pProperties: *VkCooperativeMatrixFlexibleDimensionsPropertiesNV) -> VkResult #c_call;
 PFN_vkGetMemoryMetalHandleEXT :: #type (device: VkDevice, pGetMetalHandleInfo: *VkMemoryGetMetalHandleInfoEXT, pHandle: **void) -> VkResult #c_call;
 PFN_vkGetMemoryMetalHandlePropertiesEXT :: #type (device: VkDevice, handleType: VkExternalMemoryHandleTypeFlagBits, pHandle: *void, pMemoryMetalHandleProperties: *VkMemoryMetalHandlePropertiesEXT) -> VkResult #c_call;
-PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV :: #type (physicalDevice: VkPhysicalDevice, pPropertyCount: *u32, pProperties: *VkCooperativeVectorPropertiesNV) -> VkResult #c_call;
-PFN_vkConvertCooperativeVectorMatrixNV :: #type (device: VkDevice, pInfo: *VkConvertCooperativeVectorMatrixInfoNV) -> VkResult #c_call;
-PFN_vkCmdConvertCooperativeVectorMatrixNV :: #type (commandBuffer: VkCommandBuffer, infoCount: u32, pInfos: *VkConvertCooperativeVectorMatrixInfoNV) -> void #c_call;
+PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT :: #type (physicalDevice: VkPhysicalDevice, pPropertyCount: *u32, pProperties: *VkCooperativeVectorPropertiesEXT) -> VkResult #c_call;
+PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV :: PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+PFN_vkConvertCooperativeVectorMatrixEXT :: #type (device: VkDevice, pInfo: *VkConvertCooperativeVectorMatrixInfoEXT) -> VkResult #c_call;
+PFN_vkConvertCooperativeVectorMatrixNV :: PFN_vkConvertCooperativeVectorMatrixEXT;
+PFN_vkCmdConvertCooperativeVectorMatrixEXT :: #type (commandBuffer: VkCommandBuffer, infoCount: u32, pInfos: *VkConvertCooperativeVectorMatrixInfoEXT) -> void #c_call;
+PFN_vkCmdConvertCooperativeVectorMatrixNV :: PFN_vkCmdConvertCooperativeVectorMatrixEXT;
 PFN_vkCmdDispatchTileQCOM :: #type (commandBuffer: VkCommandBuffer, pDispatchTileInfo: *VkDispatchTileInfoQCOM) -> void #c_call;
 PFN_vkCmdBeginPerTileExecutionQCOM :: #type (commandBuffer: VkCommandBuffer, pPerTileBeginInfo: *VkPerTileBeginInfoQCOM) -> void #c_call;
 PFN_vkCmdEndPerTileExecutionQCOM :: #type (commandBuffer: VkCommandBuffer, pPerTileEndInfo: *VkPerTileEndInfoQCOM) -> void #c_call;
@@ -863,6 +866,10 @@ PFN_vkCreateAccelerationStructure2KHR :: #type (device: VkDevice, pCreateInfo: *
 PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM :: #type (physicalDevice: VkPhysicalDevice, queueFamilyIndex: u32, pQueueFamilyDataGraphProperties: *VkQueueFamilyDataGraphPropertiesARM, pProperties: *VkBaseOutStructure) -> VkResult #c_call;
 PFN_vkCmdSetDispatchParametersARM :: #type (commandBuffer: VkCommandBuffer, pDispatchParameters: *VkDispatchParametersARM) -> void #c_call;
 PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM :: #type (physicalDevice: VkPhysicalDevice, queueFamilyIndex: u32, pQueueFamilyDataGraphProperties: *VkQueueFamilyDataGraphPropertiesARM, pOpticalFlowImageFormatInfo: *VkDataGraphOpticalFlowImageFormatInfoARM, pFormatCount: *u32, pImageFormatProperties: *VkDataGraphOpticalFlowImageFormatPropertiesARM) -> VkResult #c_call;
+PFN_vkGetPhysicalDeviceInternalHandleNV :: #type (physicalDevice: VkPhysicalDevice, pHandle: *VkInternalHandleNV) -> void #c_call;
+PFN_vkGetDeviceInternalHandleNV :: #type (device: VkDevice, pHandle: *VkInternalHandleNV) -> void #c_call;
+PFN_vkGetQueueInternalHandleNV :: #type (queue: VkQueue, pHandle: *VkInternalHandleNV) -> void #c_call;
+PFN_vkGetCommandBufferInternalHandleNV :: #type (commandBuffer: VkCommandBuffer, pHandle: *VkInternalHandleNV) -> void #c_call;
 #scope_file
 vkCreateInstance_dynamic : PFN_vkCreateInstance;
 vkDestroyInstance_dynamic : PFN_vkDestroyInstance;
@@ -1543,9 +1550,9 @@ vkCmdSetDepthClampRangeEXT_dynamic : PFN_vkCmdSetDepthClampRangeEXT;
 vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV_dynamic : PFN_vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV;
 vkGetMemoryMetalHandleEXT_dynamic : PFN_vkGetMemoryMetalHandleEXT;
 vkGetMemoryMetalHandlePropertiesEXT_dynamic : PFN_vkGetMemoryMetalHandlePropertiesEXT;
-vkGetPhysicalDeviceCooperativeVectorPropertiesNV_dynamic : PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
-vkConvertCooperativeVectorMatrixNV_dynamic : PFN_vkConvertCooperativeVectorMatrixNV;
-vkCmdConvertCooperativeVectorMatrixNV_dynamic : PFN_vkCmdConvertCooperativeVectorMatrixNV;
+vkGetPhysicalDeviceCooperativeVectorPropertiesEXT_dynamic : PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+vkConvertCooperativeVectorMatrixEXT_dynamic : PFN_vkConvertCooperativeVectorMatrixEXT;
+vkCmdConvertCooperativeVectorMatrixEXT_dynamic : PFN_vkCmdConvertCooperativeVectorMatrixEXT;
 vkCmdDispatchTileQCOM_dynamic : PFN_vkCmdDispatchTileQCOM;
 vkCmdBeginPerTileExecutionQCOM_dynamic : PFN_vkCmdBeginPerTileExecutionQCOM;
 vkCmdEndPerTileExecutionQCOM_dynamic : PFN_vkCmdEndPerTileExecutionQCOM;
@@ -1624,6 +1631,10 @@ vkCreateAccelerationStructure2KHR_dynamic : PFN_vkCreateAccelerationStructure2KH
 vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM_dynamic : PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM;
 vkCmdSetDispatchParametersARM_dynamic : PFN_vkCmdSetDispatchParametersARM;
 vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM_dynamic : PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM;
+vkGetPhysicalDeviceInternalHandleNV_dynamic : PFN_vkGetPhysicalDeviceInternalHandleNV;
+vkGetDeviceInternalHandleNV_dynamic : PFN_vkGetDeviceInternalHandleNV;
+vkGetQueueInternalHandleNV_dynamic : PFN_vkGetQueueInternalHandleNV;
+vkGetCommandBufferInternalHandleNV_dynamic : PFN_vkGetCommandBufferInternalHandleNV;
 
 make_dynamic_global_function :: (dynamic_name: string) -> string {
     return sprint("%_dynamic = xx vkGetInstanceProcAddr(null, \"%\");", dynamic_name, dynamic_name);
@@ -1753,7 +1764,7 @@ vk_load_instance_functions :: (instance: VkInstance) {
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR");
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceCooperativeMatrixProperties2EXT");
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV");
-    #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceCooperativeVectorPropertiesNV");
+    #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceCooperativeVectorPropertiesEXT");
     #insert #run make_dynamic_instance_function("vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM");
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceExternalTensorPropertiesARM");
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM");
@@ -1762,6 +1773,7 @@ vk_load_instance_functions :: (instance: VkInstance) {
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceDescriptorSizeEXT");
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM");
     #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM");
+    #insert #run make_dynamic_instance_function("vkGetPhysicalDeviceInternalHandleNV");
     #insert #run make_dynamic_instance_function_maybe("vkGetPhysicalDeviceFeatures2", "vkGetPhysicalDeviceFeatures2KHR");
     #insert #run make_dynamic_instance_function_maybe("vkGetPhysicalDeviceProperties2", "vkGetPhysicalDeviceProperties2KHR");
     #insert #run make_dynamic_instance_function_maybe("vkGetPhysicalDeviceFormatProperties2", "vkGetPhysicalDeviceFormatProperties2KHR");
@@ -1775,6 +1787,7 @@ vk_load_instance_functions :: (instance: VkInstance) {
     #insert #run make_dynamic_instance_function_maybe("vkEnumeratePhysicalDeviceGroups", "vkEnumeratePhysicalDeviceGroupsKHR");
     #insert #run make_dynamic_instance_function_maybe("vkGetPhysicalDeviceCalibrateableTimeDomainsKHR", "vkGetPhysicalDeviceCalibrateableTimeDomainsEXT");
     #insert #run make_dynamic_instance_function_maybe("vkGetPhysicalDeviceToolProperties", "vkGetPhysicalDeviceToolPropertiesEXT");
+    #insert #run make_dynamic_instance_function_maybe("vkGetPhysicalDeviceCooperativeVectorPropertiesEXT", "vkGetPhysicalDeviceCooperativeVectorPropertiesNV");
 }
 
 vk_load_device_functions :: (device: VkDevice) {
@@ -2351,8 +2364,8 @@ vk_load_device_functions :: (device: VkDevice) {
     #insert #run make_dynamic_device_function("vkCmdSetDepthClampRangeEXT");
     #insert #run make_dynamic_device_function("vkGetMemoryMetalHandleEXT");
     #insert #run make_dynamic_device_function("vkGetMemoryMetalHandlePropertiesEXT");
-    #insert #run make_dynamic_device_function("vkConvertCooperativeVectorMatrixNV");
-    #insert #run make_dynamic_device_function("vkCmdConvertCooperativeVectorMatrixNV");
+    #insert #run make_dynamic_device_function("vkConvertCooperativeVectorMatrixEXT");
+    #insert #run make_dynamic_device_function("vkCmdConvertCooperativeVectorMatrixEXT");
     #insert #run make_dynamic_device_function("vkCmdDispatchTileQCOM");
     #insert #run make_dynamic_device_function("vkCmdBeginPerTileExecutionQCOM");
     #insert #run make_dynamic_device_function("vkCmdEndPerTileExecutionQCOM");
@@ -2423,6 +2436,9 @@ vk_load_device_functions :: (device: VkDevice) {
     #insert #run make_dynamic_device_function("vkCmdDispatchIndirect2KHR");
     #insert #run make_dynamic_device_function("vkCreateAccelerationStructure2KHR");
     #insert #run make_dynamic_device_function("vkCmdSetDispatchParametersARM");
+    #insert #run make_dynamic_device_function("vkGetDeviceInternalHandleNV");
+    #insert #run make_dynamic_device_function("vkGetQueueInternalHandleNV");
+    #insert #run make_dynamic_device_function("vkGetCommandBufferInternalHandleNV");
     #insert #run make_dynamic_device_function_maybe("vkResetQueryPool", "vkResetQueryPoolEXT");
     #insert #run make_dynamic_device_function_maybe("vkGetRenderingAreaGranularity", "vkGetRenderingAreaGranularityKHR");
     #insert #run make_dynamic_device_function_maybe("vkCmdPushDescriptorSet", "vkCmdPushDescriptorSetKHR");
@@ -2515,6 +2531,8 @@ vk_load_device_functions :: (device: VkDevice) {
     #insert #run make_dynamic_device_function_maybe("vkCmdPushDescriptorSetWithTemplate2", "vkCmdPushDescriptorSetWithTemplate2KHR");
     #insert #run make_dynamic_device_function_maybe("vkCmdSetRenderingAttachmentLocations", "vkCmdSetRenderingAttachmentLocationsKHR");
     #insert #run make_dynamic_device_function_maybe("vkCmdSetRenderingInputAttachmentIndices", "vkCmdSetRenderingInputAttachmentIndicesKHR");
+    #insert #run make_dynamic_device_function_maybe("vkConvertCooperativeVectorMatrixEXT", "vkConvertCooperativeVectorMatrixNV");
+    #insert #run make_dynamic_device_function_maybe("vkCmdConvertCooperativeVectorMatrixEXT", "vkCmdConvertCooperativeVectorMatrixNV");
 }
 
 vkCreateInstance :: (pCreateInfo: *VkInstanceCreateInfo, pAllocator: *VkAllocationCallbacks, pInstance: *VkInstance) -> VkResult #c_call {
@@ -5443,17 +5461,23 @@ vkGetMemoryMetalHandlePropertiesEXT :: (device: VkDevice, handleType: VkExternal
     return vkGetMemoryMetalHandlePropertiesEXT_dynamic(device, handleType, pHandle, pMemoryMetalHandleProperties);
 }
 
-vkGetPhysicalDeviceCooperativeVectorPropertiesNV :: (physicalDevice: VkPhysicalDevice, pPropertyCount: *u32, pProperties: *VkCooperativeVectorPropertiesNV) -> VkResult #c_call {
-    return vkGetPhysicalDeviceCooperativeVectorPropertiesNV_dynamic(physicalDevice, pPropertyCount, pProperties);
+vkGetPhysicalDeviceCooperativeVectorPropertiesEXT :: (physicalDevice: VkPhysicalDevice, pPropertyCount: *u32, pProperties: *VkCooperativeVectorPropertiesEXT) -> VkResult #c_call {
+    return vkGetPhysicalDeviceCooperativeVectorPropertiesEXT_dynamic(physicalDevice, pPropertyCount, pProperties);
 }
 
-vkConvertCooperativeVectorMatrixNV :: (device: VkDevice, pInfo: *VkConvertCooperativeVectorMatrixInfoNV) -> VkResult #c_call {
-    return vkConvertCooperativeVectorMatrixNV_dynamic(device, pInfo);
+vkGetPhysicalDeviceCooperativeVectorPropertiesNV :: vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+
+vkConvertCooperativeVectorMatrixEXT :: (device: VkDevice, pInfo: *VkConvertCooperativeVectorMatrixInfoEXT) -> VkResult #c_call {
+    return vkConvertCooperativeVectorMatrixEXT_dynamic(device, pInfo);
 }
 
-vkCmdConvertCooperativeVectorMatrixNV :: (commandBuffer: VkCommandBuffer, infoCount: u32, pInfos: *VkConvertCooperativeVectorMatrixInfoNV) -> void #c_call {
-    vkCmdConvertCooperativeVectorMatrixNV_dynamic(commandBuffer, infoCount, pInfos);
+vkConvertCooperativeVectorMatrixNV :: vkConvertCooperativeVectorMatrixEXT;
+
+vkCmdConvertCooperativeVectorMatrixEXT :: (commandBuffer: VkCommandBuffer, infoCount: u32, pInfos: *VkConvertCooperativeVectorMatrixInfoEXT) -> void #c_call {
+    vkCmdConvertCooperativeVectorMatrixEXT_dynamic(commandBuffer, infoCount, pInfos);
 }
+
+vkCmdConvertCooperativeVectorMatrixNV :: vkCmdConvertCooperativeVectorMatrixEXT;
 
 vkCmdDispatchTileQCOM :: (commandBuffer: VkCommandBuffer, pDispatchTileInfo: *VkDispatchTileInfoQCOM) -> void #c_call {
     vkCmdDispatchTileQCOM_dynamic(commandBuffer, pDispatchTileInfo);
@@ -5765,5 +5789,21 @@ vkCmdSetDispatchParametersARM :: (commandBuffer: VkCommandBuffer, pDispatchParam
 
 vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM :: (physicalDevice: VkPhysicalDevice, queueFamilyIndex: u32, pQueueFamilyDataGraphProperties: *VkQueueFamilyDataGraphPropertiesARM, pOpticalFlowImageFormatInfo: *VkDataGraphOpticalFlowImageFormatInfoARM, pFormatCount: *u32, pImageFormatProperties: *VkDataGraphOpticalFlowImageFormatPropertiesARM) -> VkResult #c_call {
     return vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM_dynamic(physicalDevice, queueFamilyIndex, pQueueFamilyDataGraphProperties, pOpticalFlowImageFormatInfo, pFormatCount, pImageFormatProperties);
+}
+
+vkGetPhysicalDeviceInternalHandleNV :: (physicalDevice: VkPhysicalDevice, pHandle: *VkInternalHandleNV) -> void #c_call {
+    vkGetPhysicalDeviceInternalHandleNV_dynamic(physicalDevice, pHandle);
+}
+
+vkGetDeviceInternalHandleNV :: (device: VkDevice, pHandle: *VkInternalHandleNV) -> void #c_call {
+    vkGetDeviceInternalHandleNV_dynamic(device, pHandle);
+}
+
+vkGetQueueInternalHandleNV :: (queue: VkQueue, pHandle: *VkInternalHandleNV) -> void #c_call {
+    vkGetQueueInternalHandleNV_dynamic(queue, pHandle);
+}
+
+vkGetCommandBufferInternalHandleNV :: (commandBuffer: VkCommandBuffer, pHandle: *VkInternalHandleNV) -> void #c_call {
+    vkGetCommandBufferInternalHandleNV_dynamic(commandBuffer, pHandle);
 }
 

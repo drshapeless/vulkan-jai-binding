@@ -2974,6 +2974,20 @@ VkHdrVividDynamicMetadataHUAWEI :: struct {
     pDynamicMetadata: *void; /* Binary code of size dynamicMetadataSize */
 }
 
+VkHdrSmpteSt209450GOOGLE :: struct {
+    sType: VkStructureType = .HDR_SMPTE_ST_209450_GOOGLE;
+    pNext: *void;
+    metadataSize: u64;
+    pMetadata: *void;
+    powerPreference: VkHdrSmpteSt209450PowerPreferenceGOOGLE;
+}
+
+VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE :: struct {
+    sType: VkStructureType = .SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE;
+    pNext: *void;
+    hdrSmpteSt209450Supported: VkBool32;
+}
+
 VkDisplayNativeHdrSurfaceCapabilitiesAMD :: struct {
     sType: VkStructureType = .DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD;
     pNext: *void;
@@ -3730,6 +3744,18 @@ VkPhysicalDeviceMaintenance10FeaturesKHR :: struct {
     sType: VkStructureType = .PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR;
     pNext: *void;
     maintenance10: VkBool32;
+}
+
+VkPhysicalDeviceMaintenance12PropertiesKHR :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR;
+    pNext: *void;
+    maxInputAttachmentIndex: u32;
+}
+
+VkPhysicalDeviceMaintenance12FeaturesKHR :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR;
+    pNext: *void;
+    maintenance12: VkBool32;
 }
 
 VkQueueFamilyOwnershipTransferPropertiesKHR :: struct {
@@ -5320,6 +5346,20 @@ VkPhysicalDeviceYcbcrImageArraysFeaturesEXT :: struct {
     ycbcrImageArrays: VkBool32;
 }
 
+VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV;
+    pNext: *void;
+    ycbcrImageMipmaps: VkBool32;
+}
+
+VkYcbcrImageMipmapsImageFormatPropertiesNV :: struct {
+    sType: VkStructureType = .YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV;
+    pNext: *void;
+    multiLevelViews: VkBool32;
+    multiLevelYcbcrConversion: VkBool32;
+    preciseLevelDimensions: VkBool32;
+}
+
 VkImageViewHandleInfoNVX :: struct {
     sType: VkStructureType = .IMAGE_VIEW_HANDLE_INFO_NVX;
     pNext: *void;
@@ -6651,32 +6691,6 @@ VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR :: struct {
     workgroupMemoryExplicitLayoutScalarBlockLayout: VkBool32;
     workgroupMemoryExplicitLayout8BitAccess: VkBool32;
     workgroupMemoryExplicitLayout16BitAccess: VkBool32;
-}
-
-VkPhysicalDevicePortabilitySubsetFeaturesKHR :: struct {
-    sType: VkStructureType = .PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
-    pNext: *void;
-    constantAlphaColorBlendFactors: VkBool32;
-    events: VkBool32;
-    imageViewFormatReinterpretation: VkBool32;
-    imageViewFormatSwizzle: VkBool32;
-    imageView2DOn3DImage: VkBool32;
-    multisampleArrayImage: VkBool32;
-    mutableComparisonSamplers: VkBool32;
-    pointPolygons: VkBool32;
-    samplerMipLodBias: VkBool32;
-    separateStencilMaskRef: VkBool32;
-    shaderSampleRateInterpolationFunctions: VkBool32;
-    tessellationIsolines: VkBool32;
-    tessellationPointMode: VkBool32;
-    triangleFans: VkBool32;
-    vertexAttributeAccessBeyondStride: VkBool32;
-}
-
-VkPhysicalDevicePortabilitySubsetPropertiesKHR :: struct {
-    sType: VkStructureType = .PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
-    pNext: *void;
-    minVertexInputBindingStrideAlignment: u32;
 }
 
 VkPhysicalDevice4444FormatsFeaturesEXT :: struct {
@@ -9731,6 +9745,12 @@ VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD :: struct {
     shaderEarlyAndLateFragmentTests: VkBool32;
 }
 
+VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT;
+    pNext: *void;
+    shaderEarlyAndLateFragmentTests: VkBool32;
+}
+
 VkExternalMemoryAcquireUnmodifiedEXT :: struct {
     sType: VkStructureType = .EXTERNAL_MEMORY_ACQUIRE_UNMODIFIED_EXT;
     pNext: *void;
@@ -11211,6 +11231,12 @@ VkPhysicalDeviceHdrVividFeaturesHUAWEI :: struct {
     hdrVivid: VkBool32;
 }
 
+VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE;
+    pNext: *void;
+    hdrSmpteSt209450: VkBool32;
+}
+
 VkPhysicalDeviceVertexAttributeRobustnessFeaturesEXT :: struct {
     sType: VkStructureType = .PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_ROBUSTNESS_FEATURES_EXT;
     pNext: *void;
@@ -11248,8 +11274,16 @@ VkPhysicalDeviceCooperativeVectorFeaturesNV :: struct {
     cooperativeVectorTraining: VkBool32;
 }
 
-VkCooperativeVectorPropertiesNV :: struct {
-    sType: VkStructureType = .COOPERATIVE_VECTOR_PROPERTIES_NV;
+VkPhysicalDeviceCooperativeVectorFeaturesEXT :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
+    pNext: *void;
+    cooperativeVector: VkBool32;
+    cooperativeVectorTraining: VkBool32;
+    cooperativeVectorRobustBufferAccess: VkBool32;
+}
+
+VkCooperativeVectorPropertiesEXT :: struct {
+    sType: VkStructureType = .COOPERATIVE_VECTOR_PROPERTIES_EXT;
     pNext: *void;
     inputType: VkComponentTypeKHR;
     inputInterpretation: VkComponentTypeKHR;
@@ -11259,8 +11293,10 @@ VkCooperativeVectorPropertiesNV :: struct {
     transpose: VkBool32;
 }
 
-VkPhysicalDeviceCooperativeVectorPropertiesNV :: struct {
-    sType: VkStructureType = .PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV;
+VkCooperativeVectorPropertiesNV :: VkCooperativeVectorPropertiesEXT;
+
+VkPhysicalDeviceCooperativeVectorPropertiesEXT :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
     pNext: *void;
     cooperativeVectorSupportedStages: VkShaderStageFlags;
     cooperativeVectorTrainingFloat16Accumulation: VkBool32;
@@ -11268,8 +11304,10 @@ VkPhysicalDeviceCooperativeVectorPropertiesNV :: struct {
     maxCooperativeVectorComponents: u32;
 }
 
-VkConvertCooperativeVectorMatrixInfoNV :: struct {
-    sType: VkStructureType = .CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
+VkPhysicalDeviceCooperativeVectorPropertiesNV :: VkPhysicalDeviceCooperativeVectorPropertiesEXT;
+
+VkConvertCooperativeVectorMatrixInfoEXT :: struct {
+    sType: VkStructureType = .CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
     pNext: *void;
     srcSize: u64;
     srcData: VkDeviceOrHostAddressConstKHR;
@@ -11279,11 +11317,13 @@ VkConvertCooperativeVectorMatrixInfoNV :: struct {
     dstComponentType: VkComponentTypeKHR;
     numRows: u32;
     numColumns: u32;
-    srcLayout: VkCooperativeVectorMatrixLayoutNV;
+    srcLayout: VkCooperativeVectorMatrixLayoutEXT;
     srcStride: u64;
-    dstLayout: VkCooperativeVectorMatrixLayoutNV;
+    dstLayout: VkCooperativeVectorMatrixLayoutEXT;
     dstStride: u64;
 }
+
+VkConvertCooperativeVectorMatrixInfoNV :: VkConvertCooperativeVectorMatrixInfoEXT;
 
 VkPhysicalDeviceTileShadingFeaturesQCOM :: struct {
     sType: VkStructureType = .PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM;
@@ -12346,6 +12386,12 @@ VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR :: struct {
     deviceAddressCommands: VkBool32;
 }
 
+VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT;
+    pNext: *void;
+    vertexAddressBindingUnrestricted: VkBool32;
+}
+
 VkConditionalRenderingBeginInfo2EXT :: struct {
     sType: VkStructureType = .CONDITIONAL_RENDERING_BEGIN_INFO_2_EXT;
     pNext: *void;
@@ -12528,6 +12574,12 @@ VkDataGraphPipelineOpticalFlowDispatchInfoARM :: struct {
     meanFlowL1NormHint: u32;
 }
 
+VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX;
+    pNext: *void;
+    multiLevelAccelerationStructure: VkBool32;
+}
+
 VkPhysicalDeviceImageTilingControlFeaturesEXT :: struct {
     sType: VkStructureType = .PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT;
     pNext: *void;
@@ -12583,5 +12635,17 @@ VkPhysicalDeviceInfoPropertiesINTEL :: struct {
     deviceIpVersionArch: u32;
     deviceIpVersionRelease: u32;
     deviceIpVersionRevision: u32;
+}
+
+VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM;
+    pNext: *void;
+    cooperativeMatrixArmLayouts: VkBool32;
+}
+
+VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT :: struct {
+    sType: VkStructureType = .PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT;
+    pNext: *void;
+    externalSemaphoreDrmSyncobj: VkBool32;
 }
 

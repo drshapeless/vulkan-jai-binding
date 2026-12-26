@@ -299,10 +299,10 @@ StdVideoDecodeH264ReferenceInfo :: struct {
 }
 
 StdVideoEncodeH264WeightTableFlags :: struct {
-    luma_weight_l0_flag: u32; /* each bit n represents the nth entry in reference list l0, n &lt;= num_ref_idx_l0_active_minus1 */
-    chroma_weight_l0_flag: u32; /* each bit n represents the nth entry in reference list l0, n &lt;= num_ref_idx_l0_active_minus1 */
-    luma_weight_l1_flag: u32; /* each bit n represents the nth entry in reference list l1, n &lt;= num_ref_idx_l1_active_minus1 */
-    chroma_weight_l1_flag: u32; /* each bit n represents the nth entry in reference list l1, n &lt;= num_ref_idx_l1_active_minus1 */
+    luma_weight_l0_flag: u32; /* each bit n represents the nth entry in reference list l0, n <= num_ref_idx_l0_active_minus1 */
+    chroma_weight_l0_flag: u32; /* each bit n represents the nth entry in reference list l0, n <= num_ref_idx_l0_active_minus1 */
+    luma_weight_l1_flag: u32; /* each bit n represents the nth entry in reference list l1, n <= num_ref_idx_l1_active_minus1 */
+    chroma_weight_l1_flag: u32; /* each bit n represents the nth entry in reference list l1, n <= num_ref_idx_l1_active_minus1 */
 }
 
 StdVideoEncodeH264WeightTable :: struct {
@@ -843,10 +843,10 @@ StdVideoDecodeH265ReferenceInfo :: struct {
 }
 
 StdVideoEncodeH265WeightTableFlags :: struct {
-    luma_weight_l0_flag: u16; /* each bit n represents the nth entry in reference list l0, n &lt;= num_ref_idx_l0_active_minus1 */
-    chroma_weight_l0_flag: u16; /* each bit n represents the nth entry in reference list l0, n &lt;= num_ref_idx_l0_active_minus1 */
-    luma_weight_l1_flag: u16; /* each bit n represents the nth entry in reference list l1, n &lt;= num_ref_idx_l1_active_minus1 */
-    chroma_weight_l1_flag: u16; /* each bit n represents the nth entry in reference list l1, n &lt;= num_ref_idx_l1_active_minus1 */
+    luma_weight_l0_flag: u16; /* each bit n represents the nth entry in reference list l0, n <= num_ref_idx_l0_active_minus1 */
+    chroma_weight_l0_flag: u16; /* each bit n represents the nth entry in reference list l0, n <= num_ref_idx_l0_active_minus1 */
+    luma_weight_l1_flag: u16; /* each bit n represents the nth entry in reference list l1, n <= num_ref_idx_l1_active_minus1 */
+    chroma_weight_l1_flag: u16; /* each bit n represents the nth entry in reference list l1, n <= num_ref_idx_l1_active_minus1 */
 }
 
 StdVideoEncodeH265WeightTable :: struct {

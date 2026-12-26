@@ -1367,8 +1367,6 @@ VkStructureType :: enum u32 {
     PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_EXT                          :: PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES;
     DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_EXT                  :: DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO;
     DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_EXT                 :: DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT;
-    PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR                             :: 1000163000;
-    PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR                           :: 1000163001;
     PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV                   :: 1000164000;
     PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV                              :: 1000164001;
     PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV                            :: 1000164002;
@@ -1983,9 +1981,9 @@ VkStructureType :: enum u32 {
     PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV                  :: 1000490000;
     PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV                :: 1000490001;
     PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV                              :: 1000491000;
-    PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV                            :: 1000491001;
-    COOPERATIVE_VECTOR_PROPERTIES_NV                                            :: 1000491002;
-    CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV                                   :: 1000491004;
+    PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV                            :: PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
+    COOPERATIVE_VECTOR_PROPERTIES_NV                                            :: COOPERATIVE_VECTOR_PROPERTIES_EXT;
+    CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV                                   :: CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
     PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV                   :: 1000492000;
     PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV                 :: 1000492001;
     PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT                        :: 1000351000;
@@ -2268,6 +2266,7 @@ VkStructureType :: enum u32 {
     PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT            :: 1000642000;
     COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV                                    :: 1000645000;
     PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV                      :: 1000645001;
+    PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX            :: 1000648000;
     PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR                 :: 1000498000;
     PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR                                 :: 1000657000;
     QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR              :: 1000657001;
@@ -2283,6 +2282,7 @@ VkStructureType :: enum u32 {
     PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR                                 :: 1000668004;
     IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR                                       :: 1000668005;
     SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR                                   :: 1000668006;
+    PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM                     :: 1000670000;
     PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT                  :: 1000672000;
     PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE               :: 1000673000;
     PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC                                  :: 1000674000;
@@ -2290,15 +2290,29 @@ VkStructureType :: enum u32 {
     DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM                       :: 1000676000;
     DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM               :: 1000676001;
     PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM       :: 1000676002;
+    PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT                 :: 1000677000;
     PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT                        :: 1000678000;
+    PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT            :: 1000679000;
+    PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR                                 :: 1000680000;
+    PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR                               :: 1000680001;
     PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT                           :: 1000687000;
     IMAGE_TILING_CONTROL_CREATE_INFO_EXT                                        :: 1000687001;
     PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV                :: 1000689000;
+    PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT                             :: 1000699000;
+    PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT                           :: 1000491001;
+    COOPERATIVE_VECTOR_PROPERTIES_EXT                                           :: 1000491002;
+    CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT                                  :: 1000491004;
+    PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT           :: 1000705000;
     PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV                        :: 1000707000;
     PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL                                       :: 1000708000;
     PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE   :: 1000709000;
     PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE :: 1000709001;
     BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE                         :: 1000709002;
+    PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV                             :: 1000714000;
+    YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV                              :: 1000714001;
+    PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE                         :: 1000718000;
+    HDR_SMPTE_ST_209450_GOOGLE                                                  :: 1000718001;
+    SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE                             :: 1000718002;
 }
 
 VkSubpassContents :: enum u32 {
@@ -2321,7 +2335,7 @@ Return codes (positive values)
     ERROR_OUT_OF_HOST_MEMORY                           :: -1; /* A host memory allocation has failed */
     ERROR_OUT_OF_DEVICE_MEMORY                         :: -2; /* A device memory allocation has failed */
     ERROR_INITIALIZATION_FAILED                        :: -3; /* Initialization of an object has failed */
-    ERROR_DEVICE_LOST                                  :: -4; /* The logical device has been lost. See &lt;&lt;devsandqueues-lost-device&gt;&gt; */
+    ERROR_DEVICE_LOST                                  :: -4; /* The logical device has been lost. See <<devsandqueues-lost-device>> */
     ERROR_MEMORY_MAP_FAILED                            :: -5; /* Mapping of a memory object has failed */
     ERROR_LAYER_NOT_PRESENT                            :: -6; /* Layer specified does not exist */
     ERROR_EXTENSION_NOT_PRESENT                        :: -7; /* Extension specified does not exist */
@@ -2577,6 +2591,11 @@ VkAntiLagStageAMD :: enum u32 {
     PRESENT :: 1;
 }
 
+VkHdrSmpteSt209450PowerPreferenceGOOGLE :: enum u32 {
+    VK_HDR_SMPTE_ST_209450_POWER_PREFERENCE_COLOR_ACCURACY :: 0;
+    VK_HDR_SMPTE_ST_209450_POWER_PREFERENCE_LOW_POWER      :: 1;
+}
+
 VkQueueFlagBits :: VkQueueFlags;
 VkQueueFlags :: enum_flags u32 {
     GRAPHICS         :: 1 << 0; /* Queue supports graphics operations */
@@ -2762,7 +2781,6 @@ VkBufferUsageFlags2 :: enum_flags u64 {
     MEMORY_DECOMPRESSION_EXT                         :: 1 << 32;
     PREPROCESS_BUFFER_EXT                            :: 1 << 31;
     RESERVED_18_EXT                                  :: 1 << 18;
-    RESERVED_30_EXT                                  :: 1 << 30;
     RESERVED_35_KHR                                  :: 1 << 35;
     RESERVED_36_KHR                                  :: 1 << 36;
     RESERVED_37_HUAWEI                               :: 1 << 37;
@@ -2779,6 +2797,7 @@ VkBufferCreateFlags :: enum_flags u32 {
     DEVICE_ADDRESS_CAPTURE_REPLAY_EXT    :: DEVICE_ADDRESS_CAPTURE_REPLAY;
     DEVICE_ADDRESS_CAPTURE_REPLAY_KHR    :: DEVICE_ADDRESS_CAPTURE_REPLAY;
     DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT :: 1 << 5;
+    RESERVED_8_LYNX                      :: 1 << 8;
     VIDEO_PROFILE_INDEPENDENT_KHR        :: 1 << 6;
 }
 
@@ -3011,66 +3030,66 @@ VkPipelineCreateFlags :: enum_flags u32 {
 
 VkPipelineCreateFlagBits2 :: VkPipelineCreateFlags2;
 VkPipelineCreateFlags2 :: enum_flags u64 {
-    DISABLE_OPTIMIZATION                                  :: 1 << 0;
-    ALLOW_DERIVATIVES                                     :: 1 << 1;
-    DERIVATIVE                                            :: 1 << 2;
-    VIEW_INDEX_FROM_DEVICE_INDEX                          :: 1 << 3;
-    DISPATCH_BASE                                         :: 1 << 4;
-    FAIL_ON_PIPELINE_COMPILE_REQUIRED                     :: 1 << 8;
-    EARLY_RETURN_ON_FAILURE                               :: 1 << 9;
-    NO_PROTECTED_ACCESS                                   :: 1 << 27;
-    PROTECTED_ACCESS_ONLY                                 :: 1 << 30;
-    RESERVED_46_IMG                                       :: 1 << 46;
-    EXECUTION_GRAPH_AMDX                                  :: 1 << 32;
-    DESCRIPTOR_HEAP_EXT                                   :: 1 << 36;
-    RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_KHR              :: RAY_TRACING_SKIP_TRIANGLES_KHR;
-    VK_PIPELINE_CREATE_RESERVED_44_KHR                    :: 1 << 44;
-    RAY_TRACING_OPACITY_MICROMAP_EXT                      :: RAY_TRACING_OPACITY_MICROMAP_KHR;
-    RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_NV :: 1 << 33;
-    ENABLE_LEGACY_DITHERING_EXT                           :: 1 << 34;
-    DISABLE_OPTIMIZATION_KHR                              :: DISABLE_OPTIMIZATION;
-    ALLOW_DERIVATIVES_KHR                                 :: ALLOW_DERIVATIVES;
-    DERIVATIVE_KHR                                        :: DERIVATIVE;
-    VIEW_INDEX_FROM_DEVICE_INDEX_KHR                      :: VIEW_INDEX_FROM_DEVICE_INDEX;
-    DISPATCH_BASE_KHR                                     :: DISPATCH_BASE;
-    DEFER_COMPILE_NV                                      :: 1 << 5;
-    CAPTURE_STATISTICS_KHR                                :: 1 << 6;
-    CAPTURE_INTERNAL_REPRESENTATIONS_KHR                  :: 1 << 7;
-    FAIL_ON_PIPELINE_COMPILE_REQUIRED_KHR                 :: FAIL_ON_PIPELINE_COMPILE_REQUIRED;
-    EARLY_RETURN_ON_FAILURE_KHR                           :: EARLY_RETURN_ON_FAILURE;
-    LINK_TIME_OPTIMIZATION_EXT                            :: 1 << 10;
-    RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT                :: 1 << 23;
-    LIBRARY_KHR                                           :: 1 << 11;
-    RAY_TRACING_SKIP_TRIANGLES_KHR                        :: 1 << 12;
-    RAY_TRACING_SKIP_AABBS_KHR                            :: 1 << 13;
-    RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR               :: 1 << 14;
-    RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_KHR           :: 1 << 15;
-    RAY_TRACING_NO_NULL_MISS_SHADERS_KHR                  :: 1 << 16;
-    RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR          :: 1 << 17;
-    RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_KHR    :: 1 << 19;
-    INDIRECT_BINDABLE_NV                                  :: 1 << 18;
-    RAY_TRACING_ALLOW_MOTION_NV                           :: 1 << 20;
-    RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_KHR        :: 1 << 21;
-    RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT         :: 1 << 22;
-    COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT                    :: 1 << 25;
-    DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT            :: 1 << 26;
-    NO_PROTECTED_ACCESS_EXT                               :: NO_PROTECTED_ACCESS;
-    PROTECTED_ACCESS_ONLY_EXT                             :: PROTECTED_ACCESS_ONLY;
-    RAY_TRACING_DISPLACEMENT_MICROMAP_NV                  :: 1 << 28;
-    DESCRIPTOR_BUFFER_EXT                                 :: 1 << 29;
-    DISALLOW_OPACITY_MICROMAP_ARM                         :: 1 << 37;
-    INSTRUMENT_SHADERS_ARM                                :: 1 << 39;
-    CAPTURE_DATA_KHR                                      :: 1 << 31;
-    INDIRECT_BINDABLE_EXT                                 :: 1 << 38;
-    RESERVED_35_KHR                                       :: 1 << 35;
-    PER_LAYER_FRAGMENT_DENSITY_VALVE                      :: 1 << 40;
-    RAY_TRACING_OPACITY_MICROMAP_KHR                      :: 1 << 24;
-    OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR     :: 1 << 41;
-    e64_INDEXING_EXT                                      :: 1 << 43;
-    RESERVED_45_EXT                                       :: 1 << 45;
-    RESERVED_47_AMD                                       :: 1 << 47;
-    RESERVED_48_HUAWEI                                    :: 1 << 48;
-    RESERVED_42_KHR                                       :: 1 << 42;
+    DISABLE_OPTIMIZATION                                       :: 1 << 0;
+    ALLOW_DERIVATIVES                                          :: 1 << 1;
+    DERIVATIVE                                                 :: 1 << 2;
+    VIEW_INDEX_FROM_DEVICE_INDEX                               :: 1 << 3;
+    DISPATCH_BASE                                              :: 1 << 4;
+    FAIL_ON_PIPELINE_COMPILE_REQUIRED                          :: 1 << 8;
+    EARLY_RETURN_ON_FAILURE                                    :: 1 << 9;
+    NO_PROTECTED_ACCESS                                        :: 1 << 27;
+    PROTECTED_ACCESS_ONLY                                      :: 1 << 30;
+    RESERVED_46_IMG                                            :: 1 << 46;
+    EXECUTION_GRAPH_AMDX                                       :: 1 << 32;
+    DESCRIPTOR_HEAP_EXT                                        :: 1 << 36;
+    RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_KHR                   :: RAY_TRACING_SKIP_TRIANGLES_KHR;
+    VK_PIPELINE_CREATE_RESERVED_44_KHR                         :: 1 << 44;
+    RAY_TRACING_OPACITY_MICROMAP_EXT                           :: RAY_TRACING_OPACITY_MICROMAP_KHR;
+    RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_NV      :: 1 << 33;
+    ENABLE_LEGACY_DITHERING_EXT                                :: 1 << 34;
+    DISABLE_OPTIMIZATION_KHR                                   :: DISABLE_OPTIMIZATION;
+    ALLOW_DERIVATIVES_KHR                                      :: ALLOW_DERIVATIVES;
+    DERIVATIVE_KHR                                             :: DERIVATIVE;
+    VIEW_INDEX_FROM_DEVICE_INDEX_KHR                           :: VIEW_INDEX_FROM_DEVICE_INDEX;
+    DISPATCH_BASE_KHR                                          :: DISPATCH_BASE;
+    DEFER_COMPILE_NV                                           :: 1 << 5;
+    CAPTURE_STATISTICS_KHR                                     :: 1 << 6;
+    CAPTURE_INTERNAL_REPRESENTATIONS_KHR                       :: 1 << 7;
+    FAIL_ON_PIPELINE_COMPILE_REQUIRED_KHR                      :: FAIL_ON_PIPELINE_COMPILE_REQUIRED;
+    EARLY_RETURN_ON_FAILURE_KHR                                :: EARLY_RETURN_ON_FAILURE;
+    LINK_TIME_OPTIMIZATION_EXT                                 :: 1 << 10;
+    RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT                     :: 1 << 23;
+    LIBRARY_KHR                                                :: 1 << 11;
+    RAY_TRACING_SKIP_TRIANGLES_KHR                             :: 1 << 12;
+    RAY_TRACING_SKIP_AABBS_KHR                                 :: 1 << 13;
+    RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR                    :: 1 << 14;
+    RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_KHR                :: 1 << 15;
+    RAY_TRACING_NO_NULL_MISS_SHADERS_KHR                       :: 1 << 16;
+    RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR               :: 1 << 17;
+    RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_KHR         :: 1 << 19;
+    INDIRECT_BINDABLE_NV                                       :: 1 << 18;
+    RAY_TRACING_ALLOW_MOTION_NV                                :: 1 << 20;
+    RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_KHR             :: 1 << 21;
+    RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT              :: 1 << 22;
+    COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT                         :: 1 << 25;
+    DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT                 :: 1 << 26;
+    NO_PROTECTED_ACCESS_EXT                                    :: NO_PROTECTED_ACCESS;
+    PROTECTED_ACCESS_ONLY_EXT                                  :: PROTECTED_ACCESS_ONLY;
+    RAY_TRACING_DISPLACEMENT_MICROMAP_NV                       :: 1 << 28;
+    DESCRIPTOR_BUFFER_EXT                                      :: 1 << 29;
+    DISALLOW_OPACITY_MICROMAP_ARM                              :: 1 << 37;
+    INSTRUMENT_SHADERS_ARM                                     :: 1 << 39;
+    CAPTURE_DATA_KHR                                           :: 1 << 31;
+    INDIRECT_BINDABLE_EXT                                      :: 1 << 38;
+    RESERVED_35_KHR                                            :: 1 << 35;
+    PER_LAYER_FRAGMENT_DENSITY_VALVE                           :: 1 << 40;
+    RAY_TRACING_OPACITY_MICROMAP_KHR                           :: 1 << 24;
+    OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR          :: 1 << 41;
+    e64_INDEXING_EXT                                           :: 1 << 43;
+    RESERVED_45_EXT                                            :: 1 << 45;
+    RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX :: 1 << 47;
+    RESERVED_48_HUAWEI                                         :: 1 << 48;
+    RESERVED_42_KHR                                            :: 1 << 42;
 }
 
 VkPipelineShaderStageCreateFlagBits :: VkPipelineShaderStageCreateFlags;
@@ -3721,6 +3740,7 @@ VkExternalSemaphoreHandleTypeFlags :: enum_flags u32 {
     SYNC_FD_KHR          :: SYNC_FD;
     ZIRCON_EVENT_FUCHSIA :: 1 << 7;
     SCI_SYNC_OBJ_NV      :: 1 << 5;
+    DRM_SYNCOBJ_EXT      :: 1 << 8;
 }
 
 VkExternalSemaphoreFeatureFlagBits :: VkExternalSemaphoreFeatureFlags;
@@ -3997,7 +4017,7 @@ VkDescriptorBindingFlags :: enum_flags u32 {
 VkVendorId :: enum u32 {
 /*
 Vendor IDs are now represented as enums instead of the old
-                 &lt;vendorids&gt; tag, allowing them to be included in the
+                 <vendorids> tag, allowing them to be included in the
                  API headers.
 */
     KHRONOS  :: 0x10000; /* Khronos vendor ID */
@@ -4009,12 +4029,13 @@ Vendor IDs are now represented as enums instead of the old
     POCL     :: 0x10006; /* PoCL vendor ID */
     MOBILEYE :: 0x10007; /* Mobileye vendor ID */
     APE      :: 0x10008; /* Ape vendor ID */
+    APEX     :: 0x10009; /* Apex Compute vendor ID */
 }
 
 VkDriverId :: enum u32 {
 /*
 Driver IDs are now represented as enums instead of the old
-                 &lt;driverids&gt; tag, allowing them to be included in the
+                 <driverids> tag, allowing them to be included in the
                  API headers.
 */
     AMD_PROPRIETARY               :: 1; /* Advanced Micro Devices, Inc. */
@@ -4031,7 +4052,7 @@ Driver IDs are now represented as enums instead of the old
     BROADCOM_PROPRIETARY          :: 12; /* Broadcom Inc. */
     MESA_LLVMPIPE                 :: 13; /* Mesa */
     MOLTENVK                      :: 14; /* MoltenVK */
-    COREAVI_PROPRIETARY           :: 15; /* Core Avionics &amp; Industrial Inc. */
+    COREAVI_PROPRIETARY           :: 15; /* Core Avionics & Industrial Inc. */
     JUICE_PROPRIETARY             :: 16; /* Juice Technologies, Inc. */
     VERISILICON_PROPRIETARY       :: 17; /* Verisilicon, Inc. */
     MESA_TURNIP                   :: 18; /* Mesa open source project */
@@ -4048,6 +4069,10 @@ Driver IDs are now represented as enums instead of the old
     MESA_GFXSTREAM                :: 29; /* Mesa open source project */
     APE_SOFT                      :: 30; /* Ape open source project */
     RESERVED_31                   :: 31; /* Reserved for undisclosed driver project */
+    APEX                          :: 32; /* Apex Compute */
+    NIKKI                         :: 33; /* nikki Vulkan-on-WebGPU implementation */
+    MOMOTEN                       :: 34; /* momoten Vulkan-on-OpenCL implementation */
+    AURORA_BOREALIS               :: 35; /* Aurora Silicon */
     AMD_PROPRIETARY_KHR           :: AMD_PROPRIETARY;
     AMD_OPEN_SOURCE_KHR           :: AMD_OPEN_SOURCE;
     MESA_RADV_KHR                 :: MESA_RADV;
@@ -4154,7 +4179,6 @@ VkBuildAccelerationStructureFlagsKHR :: enum_flags u32 {
     MICROMAP_LOSSY                         :: 1 << 10;
     RESERVED_15_EXT                        :: 1 << 15;
     RESERVED_14_EXT                        :: 1 << 14;
-    RESERVED_13_AMD                        :: 1 << 13;
 }
 
 VkAccelerationStructureCreateFlagBitsKHR :: VkAccelerationStructureCreateFlagsKHR;
@@ -4185,6 +4209,7 @@ VkAccelerationStructureTypeKHR :: enum u32 {
     TOP_LEVEL_NV     :: TOP_LEVEL;
     BOTTOM_LEVEL_NV  :: BOTTOM_LEVEL;
     OPACITY_MICROMAP :: 1000623000;
+    MID_LEVEL_AMDX   :: 1000648000;
 }
 
 VkGeometryTypeKHR :: enum u32 {
@@ -4574,95 +4599,96 @@ bitpos 17-31 are specified by extensions to the original VkAccessFlagBits enum
 
 VkPipelineStageFlagBits2 :: VkPipelineStageFlags2;
 VkPipelineStageFlags2 :: enum_flags u64 {
-    NONE                                 :: 0;
-    TOP_OF_PIPE                          :: 1 << 0;
-    DRAW_INDIRECT                        :: 1 << 1;
-    VERTEX_INPUT                         :: 1 << 2;
-    VERTEX_SHADER                        :: 1 << 3;
-    TESSELLATION_CONTROL_SHADER          :: 1 << 4;
-    TESSELLATION_EVALUATION_SHADER       :: 1 << 5;
-    GEOMETRY_SHADER                      :: 1 << 6;
-    FRAGMENT_SHADER                      :: 1 << 7;
-    EARLY_FRAGMENT_TESTS                 :: 1 << 8;
-    LATE_FRAGMENT_TESTS                  :: 1 << 9;
-    COLOR_ATTACHMENT_OUTPUT              :: 1 << 10;
-    COMPUTE_SHADER                       :: 1 << 11;
-    ALL_TRANSFER                         :: 1 << 12;
-    TRANSFER                             :: ALL_TRANSFER;
-    BOTTOM_OF_PIPE                       :: 1 << 13;
-    HOST                                 :: 1 << 14;
-    ALL_GRAPHICS                         :: 1 << 15;
-    ALL_COMMANDS                         :: 1 << 16;
+    NONE                                  :: 0;
+    TOP_OF_PIPE                           :: 1 << 0;
+    DRAW_INDIRECT                         :: 1 << 1;
+    VERTEX_INPUT                          :: 1 << 2;
+    VERTEX_SHADER                         :: 1 << 3;
+    TESSELLATION_CONTROL_SHADER           :: 1 << 4;
+    TESSELLATION_EVALUATION_SHADER        :: 1 << 5;
+    GEOMETRY_SHADER                       :: 1 << 6;
+    FRAGMENT_SHADER                       :: 1 << 7;
+    EARLY_FRAGMENT_TESTS                  :: 1 << 8;
+    LATE_FRAGMENT_TESTS                   :: 1 << 9;
+    COLOR_ATTACHMENT_OUTPUT               :: 1 << 10;
+    COMPUTE_SHADER                        :: 1 << 11;
+    ALL_TRANSFER                          :: 1 << 12;
+    TRANSFER                              :: ALL_TRANSFER;
+    BOTTOM_OF_PIPE                        :: 1 << 13;
+    HOST                                  :: 1 << 14;
+    ALL_GRAPHICS                          :: 1 << 15;
+    ALL_COMMANDS                          :: 1 << 16;
 /*
 bitpos 17-31 are specified by extensions to the original VkPipelineStageFlagBits enum
 */
-    COPY                                 :: 1 << 32;
-    RESOLVE                              :: 1 << 33;
-    BLIT                                 :: 1 << 34;
-    CLEAR                                :: 1 << 35;
-    INDEX_INPUT                          :: 1 << 36;
-    VERTEX_ATTRIBUTE_INPUT               :: 1 << 37;
-    PRE_RASTERIZATION_SHADERS            :: 1 << 38;
-    VIDEO_DECODE_KHR                     :: 1 << 26;
-    VIDEO_ENCODE_KHR                     :: 1 << 27;
-    RESERVED_50_KHR                      :: 1 << 50;
-    NONE_KHR                             :: NONE;
-    TOP_OF_PIPE_KHR                      :: TOP_OF_PIPE;
-    DRAW_INDIRECT_KHR                    :: DRAW_INDIRECT;
-    VERTEX_INPUT_KHR                     :: VERTEX_INPUT;
-    VERTEX_SHADER_KHR                    :: VERTEX_SHADER;
-    TESSELLATION_CONTROL_SHADER_KHR      :: TESSELLATION_CONTROL_SHADER;
-    TESSELLATION_EVALUATION_SHADER_KHR   :: TESSELLATION_EVALUATION_SHADER;
-    GEOMETRY_SHADER_KHR                  :: GEOMETRY_SHADER;
-    FRAGMENT_SHADER_KHR                  :: FRAGMENT_SHADER;
-    EARLY_FRAGMENT_TESTS_KHR             :: EARLY_FRAGMENT_TESTS;
-    LATE_FRAGMENT_TESTS_KHR              :: LATE_FRAGMENT_TESTS;
-    COLOR_ATTACHMENT_OUTPUT_KHR          :: COLOR_ATTACHMENT_OUTPUT;
-    COMPUTE_SHADER_KHR                   :: COMPUTE_SHADER;
-    ALL_TRANSFER_KHR                     :: ALL_TRANSFER;
-    TRANSFER_KHR                         :: ALL_TRANSFER;
-    BOTTOM_OF_PIPE_KHR                   :: BOTTOM_OF_PIPE;
-    HOST_KHR                             :: HOST;
-    ALL_GRAPHICS_KHR                     :: ALL_GRAPHICS;
-    ALL_COMMANDS_KHR                     :: ALL_COMMANDS;
-    COPY_KHR                             :: COPY;
-    RESOLVE_KHR                          :: RESOLVE;
-    BLIT_KHR                             :: BLIT;
-    CLEAR_KHR                            :: CLEAR;
-    INDEX_INPUT_KHR                      :: INDEX_INPUT;
-    VERTEX_ATTRIBUTE_INPUT_KHR           :: VERTEX_ATTRIBUTE_INPUT;
-    PRE_RASTERIZATION_SHADERS_KHR        :: PRE_RASTERIZATION_SHADERS;
-    TRANSFORM_FEEDBACK_EXT               :: 1 << 24;
-    CONDITIONAL_RENDERING_EXT            :: 1 << 18; /* A pipeline stage for conditional rendering predicate fetch */
-    COMMAND_PREPROCESS_NV                :: COMMAND_PREPROCESS_EXT;
-    COMMAND_PREPROCESS_EXT               :: 1 << 17;
-    FRAGMENT_SHADING_RATE_ATTACHMENT_KHR :: 1 << 22;
-    SHADING_RATE_IMAGE_NV                :: FRAGMENT_SHADING_RATE_ATTACHMENT_KHR;
-    ACCELERATION_STRUCTURE_BUILD_KHR     :: 1 << 25;
-    RAY_TRACING_SHADER_KHR               :: 1 << 21;
-    RAY_TRACING_SHADER_NV                :: RAY_TRACING_SHADER_KHR;
-    ACCELERATION_STRUCTURE_BUILD_NV      :: ACCELERATION_STRUCTURE_BUILD_KHR;
-    FRAGMENT_DENSITY_PROCESS_EXT         :: 1 << 23;
-    TASK_SHADER_NV                       :: TASK_SHADER_EXT;
-    MESH_SHADER_NV                       :: MESH_SHADER_EXT;
-    TASK_SHADER_EXT                      :: 1 << 19;
-    MESH_SHADER_EXT                      :: 1 << 20;
-    SUBPASS_SHADER_HUAWEI                :: 1 << 39;
-    SUBPASS_SHADING_HUAWEI               :: SUBPASS_SHADER_HUAWEI;
-    INVOCATION_MASK_HUAWEI               :: 1 << 40;
-    ACCELERATION_STRUCTURE_COPY_KHR      :: 1 << 28;
-    MICROMAP_BUILD_EXT                   :: 1 << 30;
-    CLUSTER_CULLING_SHADER_HUAWEI        :: 1 << 41;
-    OPTICAL_FLOW_NV                      :: 1 << 29;
-    CONVERT_COOPERATIVE_VECTOR_MATRIX_NV :: 1 << 44;
-    DATA_GRAPH_ARM                       :: 1 << 42;
-    COPY_INDIRECT_KHR                    :: 1 << 46;
-    MEMORY_DECOMPRESSION_EXT             :: 1 << 45;
-    RESERVED_49_EXT                      :: 1 << 49;
-    RESERVED_47_KHR                      :: 1 << 47;
-    RESERVED_31_AMD                      :: 1 << 31;
-    RESERVED_43_ARM                      :: 1 << 43;
-    RESERVED_48_HUAWEI                   :: 1 << 48;
+    COPY                                  :: 1 << 32;
+    RESOLVE                               :: 1 << 33;
+    BLIT                                  :: 1 << 34;
+    CLEAR                                 :: 1 << 35;
+    INDEX_INPUT                           :: 1 << 36;
+    VERTEX_ATTRIBUTE_INPUT                :: 1 << 37;
+    PRE_RASTERIZATION_SHADERS             :: 1 << 38;
+    VIDEO_DECODE_KHR                      :: 1 << 26;
+    VIDEO_ENCODE_KHR                      :: 1 << 27;
+    RESERVED_50_KHR                       :: 1 << 50;
+    NONE_KHR                              :: NONE;
+    TOP_OF_PIPE_KHR                       :: TOP_OF_PIPE;
+    DRAW_INDIRECT_KHR                     :: DRAW_INDIRECT;
+    VERTEX_INPUT_KHR                      :: VERTEX_INPUT;
+    VERTEX_SHADER_KHR                     :: VERTEX_SHADER;
+    TESSELLATION_CONTROL_SHADER_KHR       :: TESSELLATION_CONTROL_SHADER;
+    TESSELLATION_EVALUATION_SHADER_KHR    :: TESSELLATION_EVALUATION_SHADER;
+    GEOMETRY_SHADER_KHR                   :: GEOMETRY_SHADER;
+    FRAGMENT_SHADER_KHR                   :: FRAGMENT_SHADER;
+    EARLY_FRAGMENT_TESTS_KHR              :: EARLY_FRAGMENT_TESTS;
+    LATE_FRAGMENT_TESTS_KHR               :: LATE_FRAGMENT_TESTS;
+    COLOR_ATTACHMENT_OUTPUT_KHR           :: COLOR_ATTACHMENT_OUTPUT;
+    COMPUTE_SHADER_KHR                    :: COMPUTE_SHADER;
+    ALL_TRANSFER_KHR                      :: ALL_TRANSFER;
+    TRANSFER_KHR                          :: ALL_TRANSFER;
+    BOTTOM_OF_PIPE_KHR                    :: BOTTOM_OF_PIPE;
+    HOST_KHR                              :: HOST;
+    ALL_GRAPHICS_KHR                      :: ALL_GRAPHICS;
+    ALL_COMMANDS_KHR                      :: ALL_COMMANDS;
+    COPY_KHR                              :: COPY;
+    RESOLVE_KHR                           :: RESOLVE;
+    BLIT_KHR                              :: BLIT;
+    CLEAR_KHR                             :: CLEAR;
+    INDEX_INPUT_KHR                       :: INDEX_INPUT;
+    VERTEX_ATTRIBUTE_INPUT_KHR            :: VERTEX_ATTRIBUTE_INPUT;
+    PRE_RASTERIZATION_SHADERS_KHR         :: PRE_RASTERIZATION_SHADERS;
+    TRANSFORM_FEEDBACK_EXT                :: 1 << 24;
+    CONDITIONAL_RENDERING_EXT             :: 1 << 18; /* A pipeline stage for conditional rendering predicate fetch */
+    COMMAND_PREPROCESS_NV                 :: COMMAND_PREPROCESS_EXT;
+    COMMAND_PREPROCESS_EXT                :: 1 << 17;
+    FRAGMENT_SHADING_RATE_ATTACHMENT_KHR  :: 1 << 22;
+    SHADING_RATE_IMAGE_NV                 :: FRAGMENT_SHADING_RATE_ATTACHMENT_KHR;
+    ACCELERATION_STRUCTURE_BUILD_KHR      :: 1 << 25;
+    RAY_TRACING_SHADER_KHR                :: 1 << 21;
+    RAY_TRACING_SHADER_NV                 :: RAY_TRACING_SHADER_KHR;
+    ACCELERATION_STRUCTURE_BUILD_NV       :: ACCELERATION_STRUCTURE_BUILD_KHR;
+    FRAGMENT_DENSITY_PROCESS_EXT          :: 1 << 23;
+    TASK_SHADER_NV                        :: TASK_SHADER_EXT;
+    MESH_SHADER_NV                        :: MESH_SHADER_EXT;
+    TASK_SHADER_EXT                       :: 1 << 19;
+    MESH_SHADER_EXT                       :: 1 << 20;
+    SUBPASS_SHADER_HUAWEI                 :: 1 << 39;
+    SUBPASS_SHADING_HUAWEI                :: SUBPASS_SHADER_HUAWEI;
+    INVOCATION_MASK_HUAWEI                :: 1 << 40;
+    ACCELERATION_STRUCTURE_COPY_KHR       :: 1 << 28;
+    MICROMAP_BUILD_EXT                    :: 1 << 30;
+    CLUSTER_CULLING_SHADER_HUAWEI         :: 1 << 41;
+    OPTICAL_FLOW_NV                       :: 1 << 29;
+    CONVERT_COOPERATIVE_VECTOR_MATRIX_NV  :: CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT;
+    DATA_GRAPH_ARM                        :: 1 << 42;
+    COPY_INDIRECT_KHR                     :: 1 << 46;
+    MEMORY_DECOMPRESSION_EXT              :: 1 << 45;
+    RESERVED_49_EXT                       :: 1 << 49;
+    RESERVED_47_KHR                       :: 1 << 47;
+    RESERVED_31_AMD                       :: 1 << 31;
+    RESERVED_43_ARM                       :: 1 << 43;
+    RESERVED_48_HUAWEI                    :: 1 << 48;
+    CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT :: 1 << 44;
 }
 
 VkSubmitFlagBits :: VkSubmitFlags;
@@ -4807,14 +4833,16 @@ VkPresentTimingInfoFlagsEXT :: enum_flags u32 {
 
 VkVideoCodecOperationFlagBitsKHR :: VkVideoCodecOperationFlagsKHR;
 VkVideoCodecOperationFlagsKHR :: enum_flags u32 {
-    NONE        :: 0;
-    ENCODE_H264 :: 1 << 16;
-    ENCODE_H265 :: 1 << 17;
-    DECODE_H264 :: 1 << 0;
-    DECODE_H265 :: 1 << 1;
-    DECODE_AV1  :: 1 << 2;
-    ENCODE_AV1  :: 1 << 18;
-    DECODE_VP9  :: 1 << 3;
+    NONE                      :: 0;
+    ENCODE_H264               :: 1 << 16;
+    ENCODE_H265               :: 1 << 17;
+    DECODE_H264               :: 1 << 0;
+    DECODE_H265               :: 1 << 1;
+    DECODE_AV1                :: 1 << 2;
+    ENCODE_AV1                :: 1 << 18;
+    DECODE_VP9                :: 1 << 3;
+    VK_VIDEO_CODEC_RESERVED_4 :: 1 << 4;
+    VK_VIDEO_CODEC_RESERVED_5 :: 1 << 5;
 }
 
 VkVideoChromaSubsamplingFlagBitsKHR :: VkVideoChromaSubsamplingFlagsKHR;
@@ -5146,6 +5174,7 @@ bitpos 13 is an extension interaction with VK_EXT_filter_cubic
     DATA_GRAPH_OPTICAL_FLOW_COST_ARM                                            :: 1 << 58;
     RESERVED_47_ARM                                                             :: 1 << 47;
     RESERVED_61_HUAWEI                                                          :: 1 << 61;
+    RESERVED_62_QCOM                                                            :: 1 << 62;
 }
 
 VkFormatFeatureFlagBits4KHR :: VkFormatFeatureFlags4KHR;
@@ -5603,8 +5632,8 @@ VkComponentTypeKHR :: enum u32 {
     UINT16_NV                :: UINT16;
     UINT32_NV                :: UINT32;
     UINT64_NV                :: UINT64;
-    SINT8_PACKED_NV          :: 1000491000;
-    UINT8_PACKED_NV          :: 1000491001;
+    SINT8_PACKED_NV          :: SINT8_PACKED_EXT;
+    UINT8_PACKED_NV          :: UINT8_PACKED_EXT;
     FLOAT_E4M3_NV            :: FLOAT8_E4M3_EXT;
     FLOAT_E5M2_NV            :: FLOAT8_E5M2_EXT;
     FLOAT8_E4M3_EXT          :: 1000491002;
@@ -5614,6 +5643,8 @@ VkComponentTypeKHR :: enum u32 {
     FLOAT4_E2M1_EXT          :: 1000672002;
     FLOAT8_UNSIGNED_E8M0_EXT :: 1000672003;
     MXINT8_EXT               :: 1000672004;
+    SINT8_PACKED_EXT         :: 1000491000;
+    UINT8_PACKED_EXT         :: 1000491001;
 }
 
 VkCubicFilterWeightsQCOM :: enum u32 {
@@ -5691,11 +5722,15 @@ VkTileShadingRenderPassFlagsQCOM :: enum_flags u32 {
     PER_TILE_EXECUTION :: 1 << 1;
 }
 
-VkCooperativeVectorMatrixLayoutNV :: enum u32 {
-    ROW_MAJOR           :: 0;
-    COLUMN_MAJOR        :: 1;
-    INFERENCING_OPTIMAL :: 2;
-    TRAINING_OPTIMAL    :: 3;
+VkCooperativeVectorMatrixLayoutEXT :: enum u32 {
+    ROW_MAJOR              :: 0;
+    COLUMN_MAJOR           :: 1;
+    INFERENCING_OPTIMAL    :: 2;
+    TRAINING_OPTIMAL       :: 3;
+    ROW_MAJOR_NV           :: ROW_MAJOR;
+    COLUMN_MAJOR_NV        :: COLUMN_MAJOR;
+    INFERENCING_OPTIMAL_NV :: INFERENCING_OPTIMAL;
+    TRAINING_OPTIMAL_NV    :: TRAINING_OPTIMAL;
 }
 
 VkAddressCopyFlagBitsKHR :: VkAddressCopyFlagsKHR;
@@ -5951,6 +5986,7 @@ VkAddressCommandFlagsKHR :: enum_flags u32 {
     FULLY_BOUND                             :: 1 << 1;
     STORAGE_BUFFER_USAGE                    :: 1 << 2;
     UNKNOWN_STORAGE_BUFFER_USAGE            :: 1 << 3;
+    RESERVED_6_IMG                          :: 1 << 6;
     TRANSFORM_FEEDBACK_BUFFER_USAGE         :: 1 << 4;
     UNKNOWN_TRANSFORM_FEEDBACK_BUFFER_USAGE :: 1 << 5;
 }

@@ -574,15 +574,15 @@ vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV :: (physicalD
     return result, data;
 }
 
-vkGetPhysicalDeviceCooperativeVectorPropertiesNV :: (physicalDevice: VkPhysicalDevice) -> VkResult, [] VkCooperativeVectorPropertiesNV {
+vkGetPhysicalDeviceCooperativeVectorPropertiesEXT :: (physicalDevice: VkPhysicalDevice) -> VkResult, [] VkCooperativeVectorPropertiesEXT {
     count: u32;
-    data: [] VkCooperativeVectorPropertiesNV;
+    data: [] VkCooperativeVectorPropertiesEXT;
     result: VkResult;
-    result = vkGetPhysicalDeviceCooperativeVectorPropertiesNV(physicalDevice, *count, data.data);
+    result = vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkCooperativeVectorPropertiesNV, initialized = false);
-    result = vkGetPhysicalDeviceCooperativeVectorPropertiesNV(physicalDevice, *count, data.data);
+    data = NewArray(count, VkCooperativeVectorPropertiesEXT, initialized = false);
+    result = vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(physicalDevice, *count, data.data);
     return result, data;
 }
 

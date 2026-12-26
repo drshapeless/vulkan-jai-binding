@@ -245,6 +245,7 @@ VkPipelineCreateFlagBits2KHR :: VkPipelineCreateFlagBits2;
 VkBufferUsageFlagBits2KHR :: VkBufferUsageFlagBits2;
 VkScopeNV :: VkScopeKHR;
 VkComponentTypeNV :: VkComponentTypeKHR;
+VkCooperativeVectorMatrixLayoutNV :: VkCooperativeVectorMatrixLayoutEXT;
 VkExternalMemoryHandleTypeFlagBitsKHR :: VkExternalMemoryHandleTypeFlagBits;
 VkExternalMemoryFeatureFlagBitsKHR :: VkExternalMemoryFeatureFlagBits;
 VkExternalSemaphoreHandleTypeFlagBitsKHR :: VkExternalSemaphoreHandleTypeFlagBits;
