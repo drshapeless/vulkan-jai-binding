@@ -57,8 +57,15 @@ However, if you want a faster generation without waiting that few
 second, you can compile and run using this. Even with a default build,
 the generation takes sub 0.3 for running on both machine. Why? I don't
 know.
+
+In ~generate.jai~
+#+begin_src jai
+  AT_COMPILE_TIME :: false;
+#+end_src
+
+Run it with Autorun.
 #+begin_src shell
-  jai main.jai +Autorun
+  jai generate.jai +Autorun
 #+end_src
 
 ~video.xml~ is parsed separately because it is unlikely to change like
