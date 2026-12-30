@@ -5,7 +5,7 @@ vkEnumeratePhysicalDevices :: (instance: VkInstance) -> VkResult, [] VkPhysicalD
     result = vkEnumeratePhysicalDevices(instance, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPhysicalDevice, initialized = false);
+    data = NewArray(count, VkPhysicalDevice, initialize = false);
     result = vkEnumeratePhysicalDevices(instance, *count, data.data);
     return result, data;
 }
@@ -15,7 +15,7 @@ vkGetPhysicalDeviceQueueFamilyProperties :: (physicalDevice: VkPhysicalDevice) -
     data: [] VkQueueFamilyProperties;
     vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkQueueFamilyProperties, initialized = false);
+    data = NewArray(count, VkQueueFamilyProperties, initialize = false);
     vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, *count, data.data);
     return data;
 }
@@ -27,7 +27,7 @@ vkEnumerateInstanceLayerProperties :: () -> VkResult, [] VkLayerProperties {
     result = vkEnumerateInstanceLayerProperties(*count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkLayerProperties, initialized = false);
+    data = NewArray(count, VkLayerProperties, initialize = false);
     result = vkEnumerateInstanceLayerProperties(*count, data.data);
     return result, data;
 }
@@ -39,7 +39,7 @@ vkEnumerateInstanceExtensionProperties :: (pLayerName: *u8) -> VkResult, [] VkEx
     result = vkEnumerateInstanceExtensionProperties(pLayerName, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkExtensionProperties, initialized = false);
+    data = NewArray(count, VkExtensionProperties, initialize = false);
     result = vkEnumerateInstanceExtensionProperties(pLayerName, *count, data.data);
     return result, data;
 }
@@ -51,7 +51,7 @@ vkEnumerateDeviceLayerProperties :: (physicalDevice: VkPhysicalDevice) -> VkResu
     result = vkEnumerateDeviceLayerProperties(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkLayerProperties, initialized = false);
+    data = NewArray(count, VkLayerProperties, initialize = false);
     result = vkEnumerateDeviceLayerProperties(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -63,7 +63,7 @@ vkEnumerateDeviceExtensionProperties :: (physicalDevice: VkPhysicalDevice, pLaye
     result = vkEnumerateDeviceExtensionProperties(physicalDevice, pLayerName, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkExtensionProperties, initialized = false);
+    data = NewArray(count, VkExtensionProperties, initialize = false);
     result = vkEnumerateDeviceExtensionProperties(physicalDevice, pLayerName, *count, data.data);
     return result, data;
 }
@@ -73,7 +73,7 @@ vkGetImageSparseMemoryRequirements :: (device: VkDevice, image: VkImage) -> [] V
     data: [] VkSparseImageMemoryRequirements;
     vkGetImageSparseMemoryRequirements(device, image, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkSparseImageMemoryRequirements, initialized = false);
+    data = NewArray(count, VkSparseImageMemoryRequirements, initialize = false);
     vkGetImageSparseMemoryRequirements(device, image, *count, data.data);
     return data;
 }
@@ -83,7 +83,7 @@ vkGetPhysicalDeviceSparseImageFormatProperties :: (physicalDevice: VkPhysicalDev
     data: [] VkSparseImageFormatProperties;
     vkGetPhysicalDeviceSparseImageFormatProperties(physicalDevice, format, type, samples, usage, tiling, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkSparseImageFormatProperties, initialized = false);
+    data = NewArray(count, VkSparseImageFormatProperties, initialize = false);
     vkGetPhysicalDeviceSparseImageFormatProperties(physicalDevice, format, type, samples, usage, tiling, *count, data.data);
     return data;
 }
@@ -95,7 +95,7 @@ vkGetPhysicalDeviceDisplayPropertiesKHR :: (physicalDevice: VkPhysicalDevice) ->
     result = vkGetPhysicalDeviceDisplayPropertiesKHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDisplayPropertiesKHR, initialized = false);
+    data = NewArray(count, VkDisplayPropertiesKHR, initialize = false);
     result = vkGetPhysicalDeviceDisplayPropertiesKHR(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -107,7 +107,7 @@ vkGetPhysicalDeviceDisplayPlanePropertiesKHR :: (physicalDevice: VkPhysicalDevic
     result = vkGetPhysicalDeviceDisplayPlanePropertiesKHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDisplayPlanePropertiesKHR, initialized = false);
+    data = NewArray(count, VkDisplayPlanePropertiesKHR, initialize = false);
     result = vkGetPhysicalDeviceDisplayPlanePropertiesKHR(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -119,7 +119,7 @@ vkGetDisplayPlaneSupportedDisplaysKHR :: (physicalDevice: VkPhysicalDevice, plan
     result = vkGetDisplayPlaneSupportedDisplaysKHR(physicalDevice, planeIndex, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDisplayKHR, initialized = false);
+    data = NewArray(count, VkDisplayKHR, initialize = false);
     result = vkGetDisplayPlaneSupportedDisplaysKHR(physicalDevice, planeIndex, *count, data.data);
     return result, data;
 }
@@ -131,7 +131,7 @@ vkGetDisplayModePropertiesKHR :: (physicalDevice: VkPhysicalDevice, display: VkD
     result = vkGetDisplayModePropertiesKHR(physicalDevice, display, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDisplayModePropertiesKHR, initialized = false);
+    data = NewArray(count, VkDisplayModePropertiesKHR, initialize = false);
     result = vkGetDisplayModePropertiesKHR(physicalDevice, display, *count, data.data);
     return result, data;
 }
@@ -143,7 +143,7 @@ vkGetPhysicalDeviceSurfaceFormatsKHR :: (physicalDevice: VkPhysicalDevice, surfa
     result = vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, surface, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkSurfaceFormatKHR, initialized = false);
+    data = NewArray(count, VkSurfaceFormatKHR, initialize = false);
     result = vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, surface, *count, data.data);
     return result, data;
 }
@@ -155,7 +155,7 @@ vkGetPhysicalDeviceSurfacePresentModesKHR :: (physicalDevice: VkPhysicalDevice, 
     result = vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPresentModeKHR, initialized = false);
+    data = NewArray(count, VkPresentModeKHR, initialize = false);
     result = vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface, *count, data.data);
     return result, data;
 }
@@ -167,7 +167,7 @@ vkGetSwapchainImagesKHR :: (device: VkDevice, swapchain: VkSwapchainKHR) -> VkRe
     result = vkGetSwapchainImagesKHR(device, swapchain, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkImage, initialized = false);
+    data = NewArray(count, VkImage, initialize = false);
     result = vkGetSwapchainImagesKHR(device, swapchain, *count, data.data);
     return result, data;
 }
@@ -177,7 +177,7 @@ vkGetPhysicalDeviceQueueFamilyProperties2 :: (physicalDevice: VkPhysicalDevice) 
     data: [] VkQueueFamilyProperties2;
     vkGetPhysicalDeviceQueueFamilyProperties2(physicalDevice, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkQueueFamilyProperties2, initialized = false);
+    data = NewArray(count, VkQueueFamilyProperties2, initialize = false);
     vkGetPhysicalDeviceQueueFamilyProperties2(physicalDevice, *count, data.data);
     return data;
 }
@@ -187,7 +187,7 @@ vkGetPhysicalDeviceSparseImageFormatProperties2 :: (physicalDevice: VkPhysicalDe
     data: [] VkSparseImageFormatProperties2;
     vkGetPhysicalDeviceSparseImageFormatProperties2(physicalDevice, pFormatInfo, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkSparseImageFormatProperties2, initialized = false);
+    data = NewArray(count, VkSparseImageFormatProperties2, initialize = false);
     vkGetPhysicalDeviceSparseImageFormatProperties2(physicalDevice, pFormatInfo, *count, data.data);
     return data;
 }
@@ -199,7 +199,7 @@ vkEnumeratePhysicalDeviceGroups :: (instance: VkInstance) -> VkResult, [] VkPhys
     result = vkEnumeratePhysicalDeviceGroups(instance, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPhysicalDeviceGroupProperties, initialized = false);
+    data = NewArray(count, VkPhysicalDeviceGroupProperties, initialize = false);
     result = vkEnumeratePhysicalDeviceGroups(instance, *count, data.data);
     return result, data;
 }
@@ -211,7 +211,7 @@ vkGetPhysicalDevicePresentRectanglesKHR :: (physicalDevice: VkPhysicalDevice, su
     result = vkGetPhysicalDevicePresentRectanglesKHR(physicalDevice, surface, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkRect2D, initialized = false);
+    data = NewArray(count, VkRect2D, initialize = false);
     result = vkGetPhysicalDevicePresentRectanglesKHR(physicalDevice, surface, *count, data.data);
     return result, data;
 }
@@ -223,7 +223,7 @@ vkGetPastPresentationTimingGOOGLE :: (device: VkDevice, swapchain: VkSwapchainKH
     result = vkGetPastPresentationTimingGOOGLE(device, swapchain, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPastPresentationTimingGOOGLE, initialized = false);
+    data = NewArray(count, VkPastPresentationTimingGOOGLE, initialize = false);
     result = vkGetPastPresentationTimingGOOGLE(device, swapchain, *count, data.data);
     return result, data;
 }
@@ -235,7 +235,7 @@ vkGetPhysicalDeviceSurfaceFormats2KHR :: (physicalDevice: VkPhysicalDevice, pSur
     result = vkGetPhysicalDeviceSurfaceFormats2KHR(physicalDevice, pSurfaceInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkSurfaceFormat2KHR, initialized = false);
+    data = NewArray(count, VkSurfaceFormat2KHR, initialize = false);
     result = vkGetPhysicalDeviceSurfaceFormats2KHR(physicalDevice, pSurfaceInfo, *count, data.data);
     return result, data;
 }
@@ -247,7 +247,7 @@ vkGetPhysicalDeviceDisplayProperties2KHR :: (physicalDevice: VkPhysicalDevice) -
     result = vkGetPhysicalDeviceDisplayProperties2KHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDisplayProperties2KHR, initialized = false);
+    data = NewArray(count, VkDisplayProperties2KHR, initialize = false);
     result = vkGetPhysicalDeviceDisplayProperties2KHR(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -259,7 +259,7 @@ vkGetPhysicalDeviceDisplayPlaneProperties2KHR :: (physicalDevice: VkPhysicalDevi
     result = vkGetPhysicalDeviceDisplayPlaneProperties2KHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDisplayPlaneProperties2KHR, initialized = false);
+    data = NewArray(count, VkDisplayPlaneProperties2KHR, initialize = false);
     result = vkGetPhysicalDeviceDisplayPlaneProperties2KHR(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -271,7 +271,7 @@ vkGetDisplayModeProperties2KHR :: (physicalDevice: VkPhysicalDevice, display: Vk
     result = vkGetDisplayModeProperties2KHR(physicalDevice, display, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDisplayModeProperties2KHR, initialized = false);
+    data = NewArray(count, VkDisplayModeProperties2KHR, initialize = false);
     result = vkGetDisplayModeProperties2KHR(physicalDevice, display, *count, data.data);
     return result, data;
 }
@@ -281,7 +281,7 @@ vkGetImageSparseMemoryRequirements2 :: (device: VkDevice, pInfo: *VkImageSparseM
     data: [] VkSparseImageMemoryRequirements2;
     vkGetImageSparseMemoryRequirements2(device, pInfo, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkSparseImageMemoryRequirements2, initialized = false);
+    data = NewArray(count, VkSparseImageMemoryRequirements2, initialize = false);
     vkGetImageSparseMemoryRequirements2(device, pInfo, *count, data.data);
     return data;
 }
@@ -291,7 +291,7 @@ vkGetDeviceImageSparseMemoryRequirements :: (device: VkDevice, pInfo: *VkDeviceI
     data: [] VkSparseImageMemoryRequirements2;
     vkGetDeviceImageSparseMemoryRequirements(device, pInfo, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkSparseImageMemoryRequirements2, initialized = false);
+    data = NewArray(count, VkSparseImageMemoryRequirements2, initialize = false);
     vkGetDeviceImageSparseMemoryRequirements(device, pInfo, *count, data.data);
     return data;
 }
@@ -303,7 +303,7 @@ vkGetPhysicalDeviceCalibrateableTimeDomainsKHR :: (physicalDevice: VkPhysicalDev
     result = vkGetPhysicalDeviceCalibrateableTimeDomainsKHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkTimeDomainKHR, initialized = false);
+    data = NewArray(count, VkTimeDomainKHR, initialize = false);
     result = vkGetPhysicalDeviceCalibrateableTimeDomainsKHR(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -313,7 +313,7 @@ vkGetQueueCheckpointDataNV :: (queue: VkQueue) -> [] VkCheckpointDataNV {
     data: [] VkCheckpointDataNV;
     vkGetQueueCheckpointDataNV(queue, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkCheckpointDataNV, initialized = false);
+    data = NewArray(count, VkCheckpointDataNV, initialize = false);
     vkGetQueueCheckpointDataNV(queue, *count, data.data);
     return data;
 }
@@ -325,7 +325,7 @@ vkGetPhysicalDeviceCooperativeMatrixPropertiesNV :: (physicalDevice: VkPhysicalD
     result = vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkCooperativeMatrixPropertiesNV, initialized = false);
+    data = NewArray(count, VkCooperativeMatrixPropertiesNV, initialize = false);
     result = vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -337,7 +337,7 @@ vkGetPhysicalDeviceSurfacePresentModes2EXT :: (physicalDevice: VkPhysicalDevice,
     result = vkGetPhysicalDeviceSurfacePresentModes2EXT(physicalDevice, pSurfaceInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPresentModeKHR, initialized = false);
+    data = NewArray(count, VkPresentModeKHR, initialize = false);
     result = vkGetPhysicalDeviceSurfacePresentModes2EXT(physicalDevice, pSurfaceInfo, *count, data.data);
     return result, data;
 }
@@ -349,7 +349,7 @@ vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV :: (physicalDe
     result = vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkFramebufferMixedSamplesCombinationNV, initialized = false);
+    data = NewArray(count, VkFramebufferMixedSamplesCombinationNV, initialize = false);
     result = vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -361,7 +361,7 @@ vkGetPipelineExecutablePropertiesKHR :: (device: VkDevice, pPipelineInfo: *VkPip
     result = vkGetPipelineExecutablePropertiesKHR(device, pPipelineInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPipelineExecutablePropertiesKHR, initialized = false);
+    data = NewArray(count, VkPipelineExecutablePropertiesKHR, initialize = false);
     result = vkGetPipelineExecutablePropertiesKHR(device, pPipelineInfo, *count, data.data);
     return result, data;
 }
@@ -373,7 +373,7 @@ vkGetPipelineExecutableStatisticsKHR :: (device: VkDevice, pExecutableInfo: *VkP
     result = vkGetPipelineExecutableStatisticsKHR(device, pExecutableInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPipelineExecutableStatisticKHR, initialized = false);
+    data = NewArray(count, VkPipelineExecutableStatisticKHR, initialize = false);
     result = vkGetPipelineExecutableStatisticsKHR(device, pExecutableInfo, *count, data.data);
     return result, data;
 }
@@ -385,7 +385,7 @@ vkGetPipelineExecutableInternalRepresentationsKHR :: (device: VkDevice, pExecuta
     result = vkGetPipelineExecutableInternalRepresentationsKHR(device, pExecutableInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPipelineExecutableInternalRepresentationKHR, initialized = false);
+    data = NewArray(count, VkPipelineExecutableInternalRepresentationKHR, initialize = false);
     result = vkGetPipelineExecutableInternalRepresentationsKHR(device, pExecutableInfo, *count, data.data);
     return result, data;
 }
@@ -397,7 +397,7 @@ vkGetFaultData :: (device: VkDevice, faultQueryBehavior: VkFaultQueryBehavior, p
     result = vkGetFaultData(device, faultQueryBehavior, pUnrecordedFaults, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkFaultData, initialized = false);
+    data = NewArray(count, VkFaultData, initialize = false);
     result = vkGetFaultData(device, faultQueryBehavior, pUnrecordedFaults, *count, data.data);
     return result, data;
 }
@@ -409,7 +409,7 @@ vkGetPhysicalDeviceToolProperties :: (physicalDevice: VkPhysicalDevice) -> VkRes
     result = vkGetPhysicalDeviceToolProperties(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPhysicalDeviceToolProperties, initialized = false);
+    data = NewArray(count, VkPhysicalDeviceToolProperties, initialize = false);
     result = vkGetPhysicalDeviceToolProperties(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -419,7 +419,7 @@ vkCmdBuildAccelerationStructuresIndirectKHR :: (commandBuffer: VkCommandBuffer, 
     data: [] u32;
     vkCmdBuildAccelerationStructuresIndirectKHR(commandBuffer, infoCount, pInfos, pIndirectDeviceAddresses, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, u32, initialized = false);
+    data = NewArray(count, u32, initialize = false);
     vkCmdBuildAccelerationStructuresIndirectKHR(commandBuffer, infoCount, pInfos, pIndirectDeviceAddresses, *count, data.data);
     return data;
 }
@@ -431,7 +431,7 @@ vkGetPhysicalDeviceRefreshableObjectTypesKHR :: (physicalDevice: VkPhysicalDevic
     result = vkGetPhysicalDeviceRefreshableObjectTypesKHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkObjectType, initialized = false);
+    data = NewArray(count, VkObjectType, initialize = false);
     result = vkGetPhysicalDeviceRefreshableObjectTypesKHR(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -443,7 +443,7 @@ vkGetPhysicalDeviceFragmentShadingRatesKHR :: (physicalDevice: VkPhysicalDevice)
     result = vkGetPhysicalDeviceFragmentShadingRatesKHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkPhysicalDeviceFragmentShadingRateKHR, initialized = false);
+    data = NewArray(count, VkPhysicalDeviceFragmentShadingRateKHR, initialize = false);
     result = vkGetPhysicalDeviceFragmentShadingRatesKHR(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -453,7 +453,7 @@ vkGetAccelerationStructureBuildSizesKHR :: (device: VkDevice, buildType: VkAccel
     data: [] VkAccelerationStructureBuildSizesInfoKHR;
     vkGetAccelerationStructureBuildSizesKHR(device, buildType, pBuildInfo, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkAccelerationStructureBuildSizesInfoKHR, initialized = false);
+    data = NewArray(count, VkAccelerationStructureBuildSizesInfoKHR, initialize = false);
     vkGetAccelerationStructureBuildSizesKHR(device, buildType, pBuildInfo, *count, data.data);
     return data;
 }
@@ -463,7 +463,7 @@ vkGetQueueCheckpointData2NV :: (queue: VkQueue) -> [] VkCheckpointData2NV {
     data: [] VkCheckpointData2NV;
     vkGetQueueCheckpointData2NV(queue, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkCheckpointData2NV, initialized = false);
+    data = NewArray(count, VkCheckpointData2NV, initialize = false);
     vkGetQueueCheckpointData2NV(queue, *count, data.data);
     return data;
 }
@@ -475,7 +475,7 @@ vkGetPhysicalDeviceVideoFormatPropertiesKHR :: (physicalDevice: VkPhysicalDevice
     result = vkGetPhysicalDeviceVideoFormatPropertiesKHR(physicalDevice, pVideoFormatInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkVideoFormatPropertiesKHR, initialized = false);
+    data = NewArray(count, VkVideoFormatPropertiesKHR, initialize = false);
     result = vkGetPhysicalDeviceVideoFormatPropertiesKHR(physicalDevice, pVideoFormatInfo, *count, data.data);
     return result, data;
 }
@@ -487,7 +487,7 @@ vkGetVideoSessionMemoryRequirementsKHR :: (device: VkDevice, videoSession: VkVid
     result = vkGetVideoSessionMemoryRequirementsKHR(device, videoSession, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkVideoSessionMemoryRequirementsKHR, initialized = false);
+    data = NewArray(count, VkVideoSessionMemoryRequirementsKHR, initialize = false);
     result = vkGetVideoSessionMemoryRequirementsKHR(device, videoSession, *count, data.data);
     return result, data;
 }
@@ -497,7 +497,7 @@ vkCmdSetDescriptorBufferOffsetsEXT :: (commandBuffer: VkCommandBuffer, pipelineB
     data: [] VkDeviceSize;
     vkCmdSetDescriptorBufferOffsetsEXT(commandBuffer, pipelineBindPoint, layout, firstSet, setCount, *count, data.data);
     if count == 0 return .[];
-    data = NewArray(count, VkDeviceSize, initialized = false);
+    data = NewArray(count, VkDeviceSize, initialize = false);
     vkCmdSetDescriptorBufferOffsetsEXT(commandBuffer, pipelineBindPoint, layout, firstSet, setCount, *count, data.data);
     return data;
 }
@@ -509,7 +509,7 @@ vkGetFramebufferTilePropertiesQCOM :: (device: VkDevice, framebuffer: VkFramebuf
     result = vkGetFramebufferTilePropertiesQCOM(device, framebuffer, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkTilePropertiesQCOM, initialized = false);
+    data = NewArray(count, VkTilePropertiesQCOM, initialize = false);
     result = vkGetFramebufferTilePropertiesQCOM(device, framebuffer, *count, data.data);
     return result, data;
 }
@@ -521,7 +521,7 @@ vkGetPhysicalDeviceOpticalFlowImageFormatsNV :: (physicalDevice: VkPhysicalDevic
     result = vkGetPhysicalDeviceOpticalFlowImageFormatsNV(physicalDevice, pOpticalFlowImageFormatInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkOpticalFlowImageFormatPropertiesNV, initialized = false);
+    data = NewArray(count, VkOpticalFlowImageFormatPropertiesNV, initialize = false);
     result = vkGetPhysicalDeviceOpticalFlowImageFormatsNV(physicalDevice, pOpticalFlowImageFormatInfo, *count, data.data);
     return result, data;
 }
@@ -533,7 +533,7 @@ vkGetDeviceFaultReportsKHR :: (device: VkDevice, timeout: u64) -> VkResult, [] V
     result = vkGetDeviceFaultReportsKHR(device, timeout, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDeviceFaultInfoKHR, initialized = false);
+    data = NewArray(count, VkDeviceFaultInfoKHR, initialize = false);
     result = vkGetDeviceFaultReportsKHR(device, timeout, *count, data.data);
     return result, data;
 }
@@ -545,20 +545,8 @@ vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR :: (physicalDevice: VkPhysical
     result = vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkCooperativeMatrixPropertiesKHR, initialized = false);
+    data = NewArray(count, VkCooperativeMatrixPropertiesKHR, initialize = false);
     result = vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR(physicalDevice, *count, data.data);
-    return result, data;
-}
-
-vkGetPhysicalDeviceCooperativeMatrixProperties2EXT :: (physicalDevice: VkPhysicalDevice, pCooperativeMatrixInfo: *VkPhysicalDeviceCooperativeMatrixInfo2EXT) -> VkResult, [] VkCooperativeMatrixProperties2EXT {
-    count: u32;
-    data: [] VkCooperativeMatrixProperties2EXT;
-    result: VkResult;
-    result = vkGetPhysicalDeviceCooperativeMatrixProperties2EXT(physicalDevice, pCooperativeMatrixInfo, *count, data.data);
-    if result return result, .[];
-    if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkCooperativeMatrixProperties2EXT, initialized = false);
-    result = vkGetPhysicalDeviceCooperativeMatrixProperties2EXT(physicalDevice, pCooperativeMatrixInfo, *count, data.data);
     return result, data;
 }
 
@@ -569,20 +557,20 @@ vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV :: (physicalD
     result = vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkCooperativeMatrixFlexibleDimensionsPropertiesNV, initialized = false);
+    data = NewArray(count, VkCooperativeMatrixFlexibleDimensionsPropertiesNV, initialize = false);
     result = vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV(physicalDevice, *count, data.data);
     return result, data;
 }
 
-vkGetPhysicalDeviceCooperativeVectorPropertiesEXT :: (physicalDevice: VkPhysicalDevice) -> VkResult, [] VkCooperativeVectorPropertiesEXT {
+vkGetPhysicalDeviceCooperativeVectorPropertiesNV :: (physicalDevice: VkPhysicalDevice) -> VkResult, [] VkCooperativeVectorPropertiesNV {
     count: u32;
-    data: [] VkCooperativeVectorPropertiesEXT;
+    data: [] VkCooperativeVectorPropertiesNV;
     result: VkResult;
-    result = vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(physicalDevice, *count, data.data);
+    result = vkGetPhysicalDeviceCooperativeVectorPropertiesNV(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkCooperativeVectorPropertiesEXT, initialized = false);
-    result = vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(physicalDevice, *count, data.data);
+    data = NewArray(count, VkCooperativeVectorPropertiesNV, initialize = false);
+    result = vkGetPhysicalDeviceCooperativeVectorPropertiesNV(physicalDevice, *count, data.data);
     return result, data;
 }
 
@@ -593,7 +581,7 @@ vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM :: (physicalDevice: VkP
     result = vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(physicalDevice, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkShaderInstrumentationMetricDescriptionARM, initialized = false);
+    data = NewArray(count, VkShaderInstrumentationMetricDescriptionARM, initialize = false);
     result = vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(physicalDevice, *count, data.data);
     return result, data;
 }
@@ -605,7 +593,7 @@ vkGetDataGraphPipelineSessionBindPointRequirementsARM :: (device: VkDevice, pInf
     result = vkGetDataGraphPipelineSessionBindPointRequirementsARM(device, pInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDataGraphPipelineSessionBindPointRequirementARM, initialized = false);
+    data = NewArray(count, VkDataGraphPipelineSessionBindPointRequirementARM, initialize = false);
     result = vkGetDataGraphPipelineSessionBindPointRequirementsARM(device, pInfo, *count, data.data);
     return result, data;
 }
@@ -617,7 +605,7 @@ vkGetDataGraphPipelineAvailablePropertiesARM :: (device: VkDevice, pPipelineInfo
     result = vkGetDataGraphPipelineAvailablePropertiesARM(device, pPipelineInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDataGraphPipelinePropertyARM, initialized = false);
+    data = NewArray(count, VkDataGraphPipelinePropertyARM, initialize = false);
     result = vkGetDataGraphPipelineAvailablePropertiesARM(device, pPipelineInfo, *count, data.data);
     return result, data;
 }
@@ -629,7 +617,7 @@ vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM :: (physicalDevice: VkPhysi
     result = vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(physicalDevice, queueFamilyIndex, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkQueueFamilyDataGraphPropertiesARM, initialized = false);
+    data = NewArray(count, VkQueueFamilyDataGraphPropertiesARM, initialize = false);
     result = vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(physicalDevice, queueFamilyIndex, *count, data.data);
     return result, data;
 }
@@ -641,7 +629,7 @@ vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM :: (physicalDe
     result = vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(physicalDevice, queueFamilyIndex, pQueueFamilyDataGraphProperties, pOpticalFlowImageFormatInfo, *count, data.data);
     if result return result, .[];
     if count == 0 return .SUCCESS, .[];
-    data = NewArray(count, VkDataGraphOpticalFlowImageFormatPropertiesARM, initialized = false);
+    data = NewArray(count, VkDataGraphOpticalFlowImageFormatPropertiesARM, initialize = false);
     result = vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(physicalDevice, queueFamilyIndex, pQueueFamilyDataGraphProperties, pOpticalFlowImageFormatInfo, *count, data.data);
     return result, data;
 }

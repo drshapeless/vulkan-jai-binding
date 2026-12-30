@@ -1788,7 +1788,7 @@ output_enumeration_wrapper :: () {
 
         append(*sb, "    data = NewArray(count, ");
         append(*sb, data_param.type);
-        append(*sb, ", initialized = false);\n");
+        append(*sb, ", initialize = false);\n");
 
         print_call();
 
